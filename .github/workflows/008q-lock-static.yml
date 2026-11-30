@@ -1,0 +1,21 @@
+name: AW 008Q isolated lock static validation
+on:
+  push:
+    branches:
+      - feat/008k-isolated-preview
+    paths:
+      - certification/trigger-008q-lock-static.txt
+permissions:
+  contents: read
+jobs:
+  source-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm isolated branch
+        run: test "${GITHUB_REF_NAME}" = "feat/008k-isolated-preview"
+      - name: Check backend syntax and lock ordering without secrets
+        run: python3 tests/008q_lock_static.py
