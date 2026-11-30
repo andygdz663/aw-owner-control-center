@@ -1,0 +1,17 @@
+name: 010F synthetic license tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/010c-license-lifecycle]
+    paths: ['tests/**', 'api/license_verify.py', '.github/workflows/010f-synthetic-license.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -p test_010f_license.py -v
