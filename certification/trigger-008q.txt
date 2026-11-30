@@ -2,3 +2,5 @@
 Milestone: 008X
 2026-11-30
 Run smoke only; AW_008Q_LOAD_SECONDS=0. Do not touch production.
+
+Retry authenticated smoke after GitHub secret setup; no load.
