@@ -4,6 +4,7 @@ from urllib.parse import urlparse,parse_qs
 import psycopg
 from psycopg.rows import dict_row
 from api.license_verify import verify_license
+from api.lifecycle_draft import change, list_licenses
 from api.mfa import decode_secret, matching_step
 from api.runtime_guard import SQL, safe_runtime
 
@@ -82,6 +83,17 @@ class handler(BaseHTTPRequestHandler):
      if not q('DELETE FROM sessions WHERE hash=%s AND expiry>%s RETURNING hash',(session_hash,now)).fetchone(): return done(401,{'error':'Owner authentication required'})
      return done(200,{'ok':True})
     if not q('SELECT 1 FROM sessions WHERE hash=%s AND expiry>%s',(session_hash,now)).fetchone(): return done(401,{'error':'Owner authentication required'})
+    if op=='lifecycle-list' and not post:
+     rows=list_licenses(c)
+     return done(200,{'licenses':[{**r,'id':str(r['id']),'expires_at':r['expires_at'].isoformat()} for r in rows]})
+    if op=='lifecycle-change' and post:
+     action=field('action',16)
+     try:
+      result=change(c,action,license_id=field('license_id',36),device_id=field('device_id',100),customer=field('customer',100),product=field('product',100),days=data.get('days'),version=data.get('version'))
+     except ValueError: return done(400,{'error':'Invalid lifecycle request'})
+     except psycopg.errors.UniqueViolation: return done(409,{'error':'Conflicting license'})
+     except psycopg.errors.InvalidTextRepresentation: return done(400,{'error':'Invalid license identifier'})
+     return done(200,result)
     if op=='bind-license-device' and post:
      device=field('id',100); code=field('device_code',29)
      if not re.fullmatch(r'[A-F0-9]{5}(?:-[A-F0-9]{5}){4}',code): return done(400,{'error':'Invalid device code'})
