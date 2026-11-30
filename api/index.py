@@ -71,12 +71,14 @@ class handler(BaseHTTPRequestHandler):
      if not hmac.compare_digest(field('password',256).encode(),password.encode()) or step is None: return done(401,{'error':'Invalid authentication'})
      if not q('INSERT INTO owner_mfa_state (id,last_step) VALUES (1,%s) ON CONFLICT(id) DO UPDATE SET last_step=EXCLUDED.last_step WHERE owner_mfa_state.last_step<EXCLUDED.last_step RETURNING id',(step,)).fetchone(): return done(401,{'error':'Invalid authentication'})
      t=secrets.token_urlsafe(32); q('DELETE FROM sessions WHERE expiry<=%s',(now,)); q('INSERT INTO sessions VALUES (%s,%s)',(digest(t),now+1800)); return done(200,{'token':t})
-    # Hold the session row lock until done() commits this transaction. Regular
-    # requests share the lock; logout takes an exclusive lock before deleting.
-    # This serializes logout with privileged operations without globally
-    # serializing unrelated concurrent owner requests.
-    session_lock = 'FOR UPDATE' if op=='logout' and post else 'FOR SHARE'
-    if not token or not q('SELECT 1 FROM sessions WHERE hash=%s AND expiry>%s '+session_lock,(digest(token),now)).fetchone(): return done(401,{'error':'Owner authentication required'})
+    # A logout must obtain the exclusive row lock by deleting the session.
+    # This uses the role's existing DELETE privilege (no UPDATE grant needed).
+    # Concurrent owner operations hold FOR SHARE through commit, so DELETE
+    # waits until their transactions finish before logout may return success.
+    if op=='logout' and post:
+     if not token or not q('DELETE FROM sessions WHERE hash=%s AND expiry>%s RETURNING hash',(digest(token),now)).fetchone(): return done(401,{'error':'Owner authentication required'})
+     return done(200,{'ok':True})
+    if not token or not q('SELECT 1 FROM sessions WHERE hash=%s AND expiry>%s FOR SHARE',(digest(token),now)).fetchone(): return done(401,{'error':'Owner authentication required'})
     if op=='bind-license-device' and post:
      device=field('id',100); code=field('device_code',29)
      if not re.fullmatch(r'[A-F0-9]{5}(?:-[A-F0-9]{5}){4}',code): return done(400,{'error':'Invalid device code'})
@@ -93,8 +95,6 @@ class handler(BaseHTTPRequestHandler):
      return done(200,{'id':lic['licenseId']})
     if op=='create-pair' and post:
      t=secrets.token_urlsafe(18); q('DELETE FROM pairs WHERE expiry<=%s',(now,)); q('INSERT INTO pairs VALUES (%s,%s)',(digest(t),now+600)); return done(200,{'pairing_code':t})
-    if op=='logout' and post:
-     q('DELETE FROM sessions WHERE hash=%s',(digest(token),)); return done(200,{'ok':True})
     if op=='devices' and not post:
      rows=q('SELECT id,label,platform,app_version,last_seen,revoked_at FROM devices ORDER BY label').fetchall()
      for d in rows:
