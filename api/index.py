@@ -71,7 +71,7 @@ class handler(BaseHTTPRequestHandler):
      if not hmac.compare_digest(field('password',256).encode(),password.encode()) or step is None: return done(401,{'error':'Invalid authentication'})
      if not q('INSERT INTO owner_mfa_state (id,last_step) VALUES (1,%s) ON CONFLICT(id) DO UPDATE SET last_step=EXCLUDED.last_step WHERE owner_mfa_state.last_step<EXCLUDED.last_step RETURNING id',(step,)).fetchone(): return done(401,{'error':'Invalid authentication'})
      t=secrets.token_urlsafe(32); q('DELETE FROM sessions WHERE expiry<=%s',(now,)); q('INSERT INTO sessions VALUES (%s,%s)',(digest(t),now+1800)); return done(200,{'token':t})
-    if not token or not q('SELECT 1 FROM sessions WHERE hash=%s AND expiry>%s FOR UPDATE',(digest(token),now)).fetchone(): return done(401,{'error':'Owner authentication required'})
+    if not token or not q('SELECT 1 FROM sessions WHERE hash=%s AND expiry>%s',(digest(token),now)).fetchone(): return done(401,{'error':'Owner authentication required'})
     if op=='bind-license-device' and post:
      device=field('id',100); code=field('device_code',29)
      if not re.fullmatch(r'[A-F0-9]{5}(?:-[A-F0-9]{5}){4}',code): return done(400,{'error':'Invalid device code'})
