@@ -7,3 +7,5 @@ Locked-session code SHA c50fee08f8fe16da15357bf60cc18722829275f2; targeting disp
 Retry: capture HTTP status of logout without exposing credentials.
 
 Eight-worker bounded verification against pinned c50fee08 disposable deployment.
+
+Retest c25bbef546a2df508b1e6d669e7c8b98c6c18827 deployment with authorized DELETE lock; bounded 8-worker race.
