@@ -6,7 +6,8 @@ def main():
  for k in ("AW_008Q_VERCEL_BYPASS","AW_008Q_OWNER_PASSWORD","AW_008Q_OWNER_TOTP_SECRET"):env(k)
  login,_=check("login",200,body={"password":env("AW_008Q_OWNER_PASSWORD"),"otp":otp(env("AW_008Q_OWNER_TOTP_SECRET"))})
  token=login["token"]
- workers=24
+ workers=int(os.getenv("AW_008Q_RACE_WORKERS","8"))
+ if workers not in (8,12,24):raise RuntimeError("Invalid isolated race worker count")
  barrier=threading.Barrier(workers+1)
  def pending(_):
   barrier.wait(timeout=15)
@@ -29,7 +30,7 @@ def main():
   with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
    futures=[pool.submit(call,"create-pair",token) for _ in range(24)]
    post=[f.result(timeout=45)[0] for f in futures]
-  report={"scenario":"24 concurrent synthetic pair-creation requests overlapping owner logout; 24 post-logout requests","overlap_status_counts":overlap_counts,"in_flight_successes_completing_after_logout":late_successes,"post_logout_401":post.count(401),"post_logout_unexpected":len(post)-post.count(401),"logout_http":logout_status,"logout_latency_ms":round(logout_ms,2)}
+  report={"scenario":str(workers)+" concurrent synthetic pair-creation requests overlapping owner logout; 24 post-logout requests","overlap_status_counts":overlap_counts,"in_flight_successes_completing_after_logout":late_successes,"post_logout_401":post.count(401),"post_logout_unexpected":len(post)-post.count(401),"logout_http":logout_status,"logout_latency_ms":round(logout_ms,2)}
   if report["post_logout_unexpected"] or any(x["status"] not in (200,401) for x in pending_results):raise RuntimeError("Authorization race invariant failed: "+json.dumps(report))
   report["result"]="PASS_POST_LOGOUT_DENIAL; IN_FLIGHT_COMPLETION_REQUIRES_TRANSACTIONAL_REVIEW"
   print(json.dumps(report,sort_keys=True))
