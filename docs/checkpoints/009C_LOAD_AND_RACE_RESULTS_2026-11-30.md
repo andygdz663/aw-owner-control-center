@@ -1,0 +1,13 @@
+# 009C — Isolated certification results — 2026-11-30
+
+## Authenticated sustained load: PASS (scoped)
+Run [46528817195](https://github.com/andygdz663/aw-owner-control-center/actions/runs/46528817195), job 142236950918, completed success. Log at 22:47:14 UTC: 600.0 seconds, 600 requests, HTTP 200: 600, other statuses: 0, throughput 1.0 requests/sec, p50 682.20 ms, p95 724.58 ms, p99 775.11 ms. Synthetic B-device heartbeat workload; not a capacity or multi-user stress certification. Preflight invalid credentials, owner inventory, two-device enrollment/heartbeat, revoked A/active B and session reuse after logout passed; authenticated license fetch passed without signed fixture. Earlier overlapping logout: 8 HTTP 200, 12 HTTP 401, no other responses.
+
+## Stronger logout concurrency: partial pass; transactional review OPEN
+Original run 46529257002 canceled while pending; no test result. Updated only certification/trigger-008q-race.txt to rerun existing isolated workflow (commit e2161ebc0917ea301ff685db5cbad490e0024ebc). New run [46530955580](https://github.com/andygdz663/aw-owner-control-center/actions/runs/46530955580), job 142244417889, completed success. Log at 22:50:20 UTC: logout HTTP 200, latency 960.54 ms; 24 overlapping requests: 10 HTTP 200, 14 HTTP 401; 10 in-flight successes completed after logout response. All 24 subsequent requests returned HTTP 401; zero unexpected. Exact result PASS_POST_LOGOUT_DENIAL; IN_FLIGHT_COMPLETION_REQUIRES_TRANSACTIONAL_REVIEW. Response completion order does not establish database commit order; verify transaction-level authorization/revocation ordering before full race certification.
+
+## Other evidence reverified
+Synthetic P-521/SHA-512 verifier run [46529343219](https://github.com/andygdz663/aw-owner-control-center/actions/runs/46529343219) succeeded: seven local cases (valid signature, cross-device mismatch, pinned production key rejects test signature, expiry, future issuance, wrong signer, tamper). No production key changed; signed HTTP delivery remains unverified. Existing isolated Neon recovery clone br-blue-mouse-bf8rx7js compared read-only with disposable source br-snowy-river-bf60b5j0: 8 baseline devices, 2 revoked, 3 license deliveries in each; stable device and delivery checksums matched. Existing clone integrity only, not PITR.
+
+## Release decision: NO-GO
+Remaining gates: transaction-level logout race review/remediation and retest; valid signed-license HTTP delivery/isolation; supported isolated point-in-time restore and integrity verification. No production, root/default Neon, or coworker devices touched. All changes confined to feature branch and existing isolated test environment.
