@@ -71,14 +71,17 @@ class handler(BaseHTTPRequestHandler):
      if not hmac.compare_digest(field('password',256).encode(),password.encode()) or step is None: return done(401,{'error':'Invalid authentication'})
      if not q('INSERT INTO owner_mfa_state (id,last_step) VALUES (1,%s) ON CONFLICT(id) DO UPDATE SET last_step=EXCLUDED.last_step WHERE owner_mfa_state.last_step<EXCLUDED.last_step RETURNING id',(step,)).fetchone(): return done(401,{'error':'Invalid authentication'})
      t=secrets.token_urlsafe(32); q('DELETE FROM sessions WHERE expiry<=%s',(now,)); q('INSERT INTO sessions VALUES (%s,%s)',(digest(t),now+1800)); return done(200,{'token':t})
-    # A logout must obtain the exclusive row lock by deleting the session.
-    # This uses the role's existing DELETE privilege (no UPDATE grant needed).
-    # Concurrent owner operations hold FOR SHARE through commit, so DELETE
-    # waits until their transactions finish before logout may return success.
+    # Lock per owner-session token until transaction commit. Advisory locks do
+    # not require UPDATE permission on sessions; aw_owner_api remains restricted.
+    # A shared lock allows concurrent owner operations. Logout takes an
+    # exclusive lock, waiting for earlier shared-lock transactions to commit.
+    if not token: return done(401,{'error':'Owner authentication required'})
+    session_hash=digest(token)
+    q('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))' if op=='logout' and post else 'SELECT pg_advisory_xact_lock_shared(hashtextextended(%s,0))',(session_hash,))
     if op=='logout' and post:
-     if not token or not q('DELETE FROM sessions WHERE hash=%s AND expiry>%s RETURNING hash',(digest(token),now)).fetchone(): return done(401,{'error':'Owner authentication required'})
+     if not q('DELETE FROM sessions WHERE hash=%s AND expiry>%s RETURNING hash',(session_hash,now)).fetchone(): return done(401,{'error':'Owner authentication required'})
      return done(200,{'ok':True})
-    if not token or not q('SELECT 1 FROM sessions WHERE hash=%s AND expiry>%s FOR SHARE',(digest(token),now)).fetchone(): return done(401,{'error':'Owner authentication required'})
+    if not q('SELECT 1 FROM sessions WHERE hash=%s AND expiry>%s',(session_hash,now)).fetchone(): return done(401,{'error':'Owner authentication required'})
     if op=='bind-license-device' and post:
      device=field('id',100); code=field('device_code',29)
      if not re.fullmatch(r'[A-F0-9]{5}(?:-[A-F0-9]{5}){4}',code): return done(400,{'error':'Invalid device code'})
