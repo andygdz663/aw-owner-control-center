@@ -1,0 +1,1 @@
+Run standalone synthetic signature tests for isolated AW certification; no production signing key.
