@@ -1,6 +1,8 @@
 """008Q isolated API test runner. Credential values are never printed."""
 import os,json,time,hmac,hashlib,base64,struct,urllib.request,urllib.error,concurrent.futures,statistics,uuid
-HOST="aw-owner-008q-disposable-certification-9fhn6q9sf.vercel.app"
+HOST=os.environ.get("AW_008Q_TARGET_HOST","aw-owner-008q-disposable-certification-9fhn6q9sf.vercel.app")
+if not (HOST.startswith("aw-owner-008q-disposable-certification-") and HOST.endswith(".vercel.app") and "/" not in HOST and "@" not in HOST):
+ raise RuntimeError("Refusing non-disposable deployment host")
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args): raise RuntimeError("redirect blocked")
 OPENER=urllib.request.build_opener(NoRedirect)
