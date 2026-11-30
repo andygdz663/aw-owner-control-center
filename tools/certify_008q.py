@@ -1,6 +1,6 @@
 """008Q isolated API test runner. Credential values are never printed."""
 import os,json,time,hmac,hashlib,base64,struct,urllib.request,urllib.error,concurrent.futures,statistics,uuid
-HOST="aw-owner-008q-disposable-certification-i1r0iht2p.vercel.app"
+HOST="aw-owner-008q-disposable-certification-9fhn6q9sf.vercel.app"
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args): raise RuntimeError("redirect blocked")
 OPENER=urllib.request.build_opener(NoRedirect)
