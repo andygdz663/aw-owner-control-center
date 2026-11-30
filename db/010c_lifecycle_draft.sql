@@ -22,4 +22,9 @@ CREATE TABLE aw_lifecycle.audit (
  UNIQUE(license_id,version)
 );
 REVOKE ALL ON ALL TABLES IN SCHEMA aw_lifecycle FROM PUBLIC;
+GRANT USAGE ON SCHEMA aw_lifecycle TO aw_owner_api;
+GRANT SELECT, INSERT ON aw_lifecycle.licenses TO aw_owner_api;
+GRANT UPDATE (state,expires_at,version) ON aw_lifecycle.licenses TO aw_owner_api;
+GRANT INSERT, SELECT ON aw_lifecycle.audit TO aw_owner_api;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA aw_lifecycle TO aw_owner_api;
 COMMIT;
