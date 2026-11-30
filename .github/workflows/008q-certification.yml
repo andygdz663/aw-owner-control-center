@@ -1,0 +1,48 @@
+name: AW 008Q isolated certification
+on:
+  push:
+    branches:
+      - feat/008k-isolated-preview
+    paths:
+      - certification/trigger-008q.txt
+  workflow_dispatch:
+    inputs:
+      load_test:
+        description: "Run 10-minute authenticated load after smoke verification"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aw-008q-only
+  cancel-in-progress: false
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: aw-008q-isolated
+    env:
+      AW_008Q_VERCEL_BYPASS: ${{ secrets.AW_008Q_VERCEL_BYPASS }}
+      AW_008Q_OWNER_PASSWORD: ${{ secrets.AW_008Q_OWNER_PASSWORD }}
+      AW_008Q_OWNER_TOTP_SECRET: ${{ secrets.AW_008Q_OWNER_TOTP_SECRET }}
+      AW_008Q_LOAD_SECONDS: ${{ inputs.load_test == true && '600' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ensure execution is confined to isolated branch
+        shell: bash
+        run: test "${GITHUB_REF_NAME}" = "feat/008k-isolated-preview"
+      - name: Require secrets without displaying them
+        shell: bash
+        run: |
+          test -n "$AW_008Q_VERCEL_BYPASS"
+          test -n "$AW_008Q_OWNER_PASSWORD"
+          test -n "$AW_008Q_OWNER_TOTP_SECRET"
+      - name: Run authenticated API certification (secrets held in runner environment)
+        shell: bash
+        run: python3 tools/certify_008q.py
