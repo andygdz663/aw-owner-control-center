@@ -11,6 +11,8 @@ def change(c, action, *, license_id=None, device_id=None, customer=None, product
         if action == 'issue':
             if not all(isinstance(v,str) and 1 <= len(v.strip()) <= 100 for v in (device_id,customer,product)):
                 raise ValueError('Invalid fields')
+            if not device_id.startswith('010c-synthetic-'):
+                raise ValueError('Lab device required')
             if not c.execute('SELECT id FROM devices WHERE id=%s AND revoked_at IS NULL FOR UPDATE',(device_id,)).fetchone():
                 raise ValueError('Unknown device')
             license_id=str(uuid4())
@@ -18,7 +20,7 @@ def change(c, action, *, license_id=None, device_id=None, customer=None, product
         else:
             if type(version) is not int or version < 1:
                 raise ValueError('Expected version required')
-            old=c.execute('SELECT state,version FROM aw_lifecycle.licenses WHERE id=%s FOR UPDATE',(license_id,)).fetchone()
+            old=c.execute("SELECT state,version FROM aw_lifecycle.licenses WHERE id=%s AND left(device_id,15)='010c-synthetic-' FOR UPDATE",(license_id,)).fetchone()
             if not old or old['version'] != version or old['state']=='revoked':
                 raise ValueError('Missing, stale or revoked license')
             state=old['state']
@@ -33,4 +35,4 @@ def change(c, action, *, license_id=None, device_id=None, customer=None, product
         return {'id':str(license_id),'version':row['version']}
 
 def list_licenses(c):
-    return c.execute("SELECT id,device_id,customer_label,product,version,expires_at,CASE WHEN state='active' AND expires_at<=now() THEN 'expired' ELSE state END AS status FROM aw_lifecycle.licenses ORDER BY created_at DESC LIMIT 200").fetchall()
+    return c.execute("SELECT id,device_id,customer_label,product,version,expires_at,CASE WHEN state='active' AND expires_at<=now() THEN 'expired' ELSE state END AS status FROM aw_lifecycle.licenses WHERE left(device_id,15)='010c-synthetic-' ORDER BY created_at DESC LIMIT 200").fetchall()
