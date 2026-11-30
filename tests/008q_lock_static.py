@@ -18,5 +18,5 @@ assert block.index("pg_advisory_xact_lock(")<block.index("DELETE FROM sessions W
 assert block.index("pg_advisory_xact_lock_shared(")<block.index("SELECT 1 FROM sessions WHERE")
 assert block.index("if not token:")<block.index("pg_advisory_xact_lock(")
 assert "def done(status,obj): c.commit(); return self.reply(status,obj)" in source, "Authorization lock must be released only on commit"
-assert source.count("if op=='logout' and post:")==2, "Routing lock and logout must be paired"
+assert source.count("if op=='logout' and post:")==1, "One transactional logout branch expected"
 print("PASS: syntax and source authorization-lock invariants; runtime race NOT certified")
