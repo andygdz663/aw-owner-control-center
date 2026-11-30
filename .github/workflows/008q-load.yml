@@ -1,0 +1,38 @@
+name: AW 008Q authenticated 10-minute load
+on:
+  push:
+    branches:
+      - feat/008k-isolated-preview
+    paths:
+      - certification/trigger-008q-load.txt
+permissions:
+  contents: read
+concurrency:
+  group: aw-008q-only
+  cancel-in-progress: false
+jobs:
+  authenticate-and-load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: aw-008q-isolated
+    env:
+      AW_008Q_VERCEL_BYPASS: ${{ secrets.AW_008Q_VERCEL_BYPASS }}
+      AW_008Q_OWNER_PASSWORD: ${{ secrets.AW_008Q_OWNER_PASSWORD }}
+      AW_008Q_OWNER_TOTP_SECRET: ${{ secrets.AW_008Q_OWNER_TOTP_SECRET }}
+      AW_008Q_LOAD_SECONDS: "600"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify feature-branch isolation
+        shell: bash
+        run: test "${GITHUB_REF_NAME}" = "feat/008k-isolated-preview"
+      - name: Require encrypted environment secrets
+        shell: bash
+        run: |
+          test -n "$AW_008Q_VERCEL_BYPASS"
+          test -n "$AW_008Q_OWNER_PASSWORD"
+          test -n "$AW_008Q_OWNER_TOTP_SECRET"
+      - name: Authenticated preflight and ten-minute B heartbeat load
+        shell: bash
+        run: python3 tools/certify_008q.py
