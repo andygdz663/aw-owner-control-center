@@ -22,7 +22,7 @@ def main():
    logout_f=pool.submit(logout)
    pending_results=[f.result(timeout=45) for f in pending_futures]
    ((logout_status,_,logout_ms),logout_done)=logout_f.result(timeout=45)
-  if logout_status!=200:raise RuntimeError("Logout did not succeed")
+  if logout_status!=200:raise RuntimeError("Logout did not succeed (HTTP "+str(logout_status)+")")
   overlap_counts={}
   for x in pending_results:overlap_counts[str(x["status"])]=overlap_counts.get(str(x["status"]),0)+1
   late_successes=sum(1 for x in pending_results if x["status"]==200 and x["completed"]>logout_done)
