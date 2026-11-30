@@ -1,0 +1,23 @@
+name: AW 008Q synthetic signature verifier
+on:
+  push:
+    branches:
+      - feat/008k-isolated-preview
+    paths:
+      - certification/trigger-008q-crypto.txt
+permissions:
+  contents: read
+jobs:
+  isolated-crypto-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify isolated branch
+        run: test "${GITHUB_REF_NAME}" = "feat/008k-isolated-preview"
+      - name: Install pinned crypto dependency
+        run: python3 -m pip install --disable-pip-version-check "cryptography==46.0.4"
+      - name: Verify synthetic signatures without production private key
+        run: PYTHONPATH=. python3 tests/008q_signed_license_fixture.py
