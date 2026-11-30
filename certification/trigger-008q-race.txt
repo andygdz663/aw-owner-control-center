@@ -5,3 +5,5 @@ Synthetic only; no default/root Neon branch, real device, or production changes.
 Locked-session code SHA c50fee08f8fe16da15357bf60cc18722829275f2; targeting disposable preview dxzkismzi; rerun authorized concurrency regression.
 
 Retry: capture HTTP status of logout without exposing credentials.
+
+Eight-worker bounded verification against pinned c50fee08 disposable deployment.
