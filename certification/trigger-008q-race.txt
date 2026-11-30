@@ -1,0 +1,3 @@
+008Q isolated owner logout concurrency certification
+Synthetic only; queue behind in-progress 600-second authenticated load
+No default/root Neon branch, real device, or production changes
