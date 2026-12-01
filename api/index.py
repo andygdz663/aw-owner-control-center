@@ -4,6 +4,14 @@ from urllib.parse import urlparse,parse_qs
 import psycopg
 from psycopg.rows import dict_row
 from api.license_verify import verify_license
+from api.ed25519_license import verify_ed25519
+
+def verify_delivery(envelope, code):
+ if re.fullmatch(r'[a-f0-9]{64}',code):
+  p=verify_ed25519(envelope,code)
+  return p['license_id'], 'ed25519'
+ return verify_license(envelope,code)['licenseId'], 'v65'
+
 from api.lifecycle_draft import change, list_licenses
 from api.mfa import decode_secret, matching_step
 from api.runtime_guard import SQL, safe_runtime
@@ -45,8 +53,8 @@ class handler(BaseHTTPRequestHandler):
       for row in rows:
        if row['id'] is None: continue
        try:
-        verify_license(row['envelope'],row['device_code'])
-        valid.append({'id':row['id'],'device_code':row['device_code'],'envelope':row['envelope']})
+        _, scheme=verify_delivery(row['envelope'],row['device_code'])
+        valid.append({'id':row['id'],'device_code':row['device_code'],'envelope':row['envelope'],'scheme':scheme})
        except ValueError: pass
       return self.reply(200,{'licenses':valid})
      label=field('label',100);code=field('code',100)
@@ -95,19 +103,19 @@ class handler(BaseHTTPRequestHandler):
      except psycopg.errors.InvalidTextRepresentation: return done(400,{'error':'Invalid license identifier'})
      return done(200,result)
     if op=='bind-license-device' and post:
-     device=field('id',100); code=field('device_code',29)
-     if not re.fullmatch(r'[A-F0-9]{5}(?:-[A-F0-9]{5}){4}',code): return done(400,{'error':'Invalid device code'})
+     device=field('id',100); code=field('device_code',64)
+     if not re.fullmatch(r'(?:[A-F0-9]{5}(?:-[A-F0-9]{5}){4}|[a-f0-9]{64})',code): return done(400,{'error':'Invalid device code'})
      if not q('SELECT id FROM devices WHERE id=%s AND revoked_at IS NULL FOR UPDATE',(device,)).fetchone(): return done(404,{'error':'Device not found'})
      if not q('INSERT INTO device_license_binding VALUES (%s,%s) ON CONFLICT DO NOTHING',(device,code)).rowcount: return done(409,{'error':'Binding already exists'})
      return done(200,{'ok':True})
     if op=='queue-license' and post:
-     envelope=field('envelope',8192); code=field('device_code',29); device=field('id',100)
-     try: lic=verify_license(envelope,code)
+     envelope=field('envelope',8192); code=field('device_code',64); device=field('id',100)
+     try: license_id, scheme=verify_delivery(envelope,code)
      except ValueError: return done(400,{'error':'Invalid license'})
      if not q('SELECT id FROM devices WHERE id=%s AND revoked_at IS NULL FOR UPDATE',(device,)).fetchone(): return done(404,{'error':'Device not found'})
      if not q('SELECT 1 FROM device_license_binding WHERE device_id=%s AND device_code=%s',(device,code)).fetchone(): return done(403,{'error':'Device binding mismatch'})
-     if not q('INSERT INTO license_delivery VALUES (%s,%s,%s,%s,%s) ON CONFLICT(id) DO NOTHING',(lic['licenseId'],device,code,envelope,now)).rowcount: return done(409,{'error':'License already queued'})
-     return done(200,{'id':lic['licenseId']})
+     if not q('INSERT INTO license_delivery VALUES (%s,%s,%s,%s,%s) ON CONFLICT(id) DO NOTHING',(license_id,device,code,envelope,now)).rowcount: return done(409,{'error':'License already queued'})
+     return done(200,{'id':license_id})
     if op=='create-pair' and post:
      t=secrets.token_urlsafe(18); q('DELETE FROM pairs WHERE expiry<=%s',(now,)); q('INSERT INTO pairs VALUES (%s,%s)',(digest(t),now+600)); return done(200,{'pairing_code':t})
     if op=='devices' and not post:
