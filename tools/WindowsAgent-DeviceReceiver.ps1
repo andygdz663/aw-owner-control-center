@@ -37,5 +37,14 @@ if($Mode -eq 'Enroll'){
  $s=Get-Content $state -Raw|ConvertFrom-Json
  if($s.origin -cne $base -or $s.device -cne $DeviceCode){throw 'Enrollment binding mismatch'}
  $token=ConvertTo-SecureString $s.token
- try{Invoke-Receiver @('receive','--origin',$base,'--device',$DeviceCode,'--inbox',$inbox) $token}finally{$token.Dispose()}
+ try{$received=Invoke-Receiver @('receive','--origin',$base,'--device',$DeviceCode,'--inbox',$inbox) $token}finally{$token.Dispose()}
+ if($received -cnotin @('staged','unchanged','no-valid-license')){throw 'Unexpected receiver status'}
+ Write-Output $received
+ if($received -cin @('staged','unchanged')){
+  $candidate=Join-Path $inbox 'latest.json'
+  $activation=Join-Path $root 'activate_protected_010p.py'
+  if(!(Test-Path -LiteralPath $candidate)){throw 'Verified inbox candidate missing'}
+  & $python $activation $candidate
+  if($LASTEXITCODE -ne 0){throw 'Activation refused; existing license preserved if preflight failed'}
+ }
 }
