@@ -1,0 +1,1092 @@
+{
+  "plan": "Premium - MBA Financial",
+  "form": "GEN.FT.PRM.072226",
+  "rows": [
+    {
+      "part": "Internally lubricated engine parts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Engine mounts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Engine cushions",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Engine torque strut",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Timing belt",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Timing gears",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Timing guides",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Timing chain",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Timing tensioners",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Timing retainers",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Intake valves",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Exhaust valves",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Valve springs",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Valve guides",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Valve seats",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Eccentric shaft",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Harmonic balancer",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Rear main seal housing",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Flywheel",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Flexplate",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Flywheel ring gear",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Engine pulleys",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Intake manifold",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Exhaust manifold",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Oil pump",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Engine (gas or diesel)"
+    },
+    {
+      "part": "Internally lubricated transmission parts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Transmission"
+    },
+    {
+      "part": "Torque converter",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Transmission"
+    },
+    {
+      "part": "Transmission mounts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Transmission"
+    },
+    {
+      "part": "Internal transmission linkage",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Transmission"
+    },
+    {
+      "part": "Transmission control modules",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Transmission"
+    },
+    {
+      "part": "Transmission solenoids",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Transmission"
+    },
+    {
+      "part": "Radiator",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Cooling"
+    },
+    {
+      "part": "Water pump",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Cooling"
+    },
+    {
+      "part": "Cooling system housings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Cooling"
+    },
+    {
+      "part": "Internally lubricated transfer case parts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Transfer unit"
+    },
+    {
+      "part": "Transfer case control modules",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Transfer unit"
+    },
+    {
+      "part": "Internally lubricated drive axle parts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Axle shafts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "CV joints",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Universal joints",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Flexible joints",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Drive shafts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Locking hubs",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Locking rings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Drive axle supporters",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Drive axle retainers",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Drive axle bearings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Drive axle"
+    },
+    {
+      "part": "Alternator",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Combination turn signal switch",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Control modules",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Cruise control transducer",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Cruise control engagement switch",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Cruise control servo",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Distributor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Gauges",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Horns",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Washer pumps",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Relays",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Starter",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Starter solenoid",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Manually operated switches",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Starter motor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Front wiper motor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Rear wiper motor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Electric seat motor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Electric window motor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Power antenna motor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Power door lock actuator",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Voltage regulator",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Window regulators",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "Wiring harnesses for listed covered components",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Base electrical"
+    },
+    {
+      "part": "A/C compressor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "A/C condenser",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "A/C clutch pulley",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "A/C clutch coils",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Evaporator core",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Accumulator",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Receiver dryer",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Orifice",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Expansion valve",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Serpentine belt tensioner",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Temperature control unit",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Blower motor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Air door actuators",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Air door motors",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Air conditioning"
+    },
+    {
+      "part": "Master cylinder",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Brakes"
+    },
+    {
+      "part": "Power assist booster",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Brakes"
+    },
+    {
+      "part": "Vacuum assist booster pump",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Brakes"
+    },
+    {
+      "part": "Wheel cylinders",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Brakes"
+    },
+    {
+      "part": "Proportioning valves",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Brakes"
+    },
+    {
+      "part": "Disc calipers",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Brakes"
+    },
+    {
+      "part": "Brake self-adjusters",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Brakes"
+    },
+    {
+      "part": "Brake actuators",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Brakes"
+    },
+    {
+      "part": "Fuel injectors",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Fuel delivery"
+    },
+    {
+      "part": "Fuel pumps",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Fuel delivery"
+    },
+    {
+      "part": "Fuel injection pump",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Fuel delivery"
+    },
+    {
+      "part": "Fuel tank",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Fuel delivery"
+    },
+    {
+      "part": "Fuel pressure regulator",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Fuel delivery"
+    },
+    {
+      "part": "Internally lubricated factory turbocharger parts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Turbo"
+    },
+    {
+      "part": "Internally lubricated factory supercharger parts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Turbo"
+    },
+    {
+      "part": "Pneumatic suspension level control compressor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Pneumatic suspension sensors",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Pneumatic suspension limiter valve",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Electronic ignition coil packs",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Speed sensors",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Crankshaft position sensor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Camshaft position sensor",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Instrument cluster",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Knock sensors",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Factory anti-theft device",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "ABS pump",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "ABS pressure control module",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "ABS pressure control valve",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Advanced electrical"
+    },
+    {
+      "part": "Internally lubricated steering gear parts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Power steering pump",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Steering main shaft",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Steering intermediate shaft",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Steering couplings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Pitman arm",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Idler arm",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Rack and pinion",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Tie rod ends",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Drag link",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Center link",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Steering"
+    },
+    {
+      "part": "Upper control arms",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Lower control arms",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Radius arms",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Thrust arms",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Trailing arms",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Suspension shafts",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Suspension bushings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Upper ball joints",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Lower ball joints",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Steering knuckles",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Stabilizer shaft",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Stabilizer linkage",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Stabilizer bushings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Track bar",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Track bar bushings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Kingpin",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Kingpin bushings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Spindle",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Spindle supports",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Torsion bars",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Coil springs",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Leaf springs",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Wheel bearings",
+      "status": "eligible",
+      "page": "6",
+      "aliases": "Suspension"
+    },
+    {
+      "part": "Engine block",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Engine heads",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Cylinder barrels",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Timing cover",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Valve covers",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Oil pan",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Transmission case",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Torque converter case",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Transfer case housing",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Differential housing",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Transaxle housing",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Final drive housing",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Turbocharger housing",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Supercharger housing",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Seals and gaskets",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Steering gear housing",
+      "status": "verify",
+      "page": "6",
+      "aliases": "conditional"
+    },
+    {
+      "part": "Hybrid battery",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "12-volt battery",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Brake pads",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Brake rotors",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Brake drums",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Brake shoes",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Shock absorbers",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Struts",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Spark plugs",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Glow plugs",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Diesel particulate filter (DPF)",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "DEF pump",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "EGR valve",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Catalytic converter",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Clock spring",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Wiper blades",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Serpentine belt",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    },
+    {
+      "part": "Oil changes",
+      "status": "excluded",
+      "page": "7",
+      "aliases": "not listed"
+    }
+  ]
+}

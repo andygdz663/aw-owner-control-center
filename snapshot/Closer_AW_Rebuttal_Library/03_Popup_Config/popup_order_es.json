@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "active_in_live_copilot": false,
+  "language": "es",
+  "purpose": "Borradores en español para una futura ventana emergente. Sin integración activa.",
+  "objections": {
+    "cant_afford_it": {
+      "display_name": "No me alcanza / No puedo pagarlo",
+      "trigger_phrases": [
+        "No me alcanza",
+        "No puedo pagarlo",
+        "No tengo dinero para eso",
+        "No puedo pagar otra mensualidad"
+      ],
+      "primary_id": "AFF-ES-001",
+      "secondary_id": null,
+      "reserve_ids": [],
+      "manual_override_allowed": true
+    }
+  }
+}
