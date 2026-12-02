@@ -13,7 +13,7 @@ class ReceiverTests(unittest.TestCase):
   self.now=int(time.time())-10
   self.tmp=tempfile.TemporaryDirectory()
   self.inbox=Path(self.tmp.name)
-  self.ver=lambda raw,dev,**kw: verify_ed25519(raw,dev,public_key=self.key.public_key(),**kw)
+  self.ver=lambda raw,dev,public_key=None,**kw: verify_ed25519(raw,dev,public_key=self.key.public_key(),**kw)
   self.p1=patch.object(r,'verify_ed25519',self.ver);self.p1.start()
   self.p2=patch.object(license_inbox,'verify_ed25519',self.ver);self.p2.start()
  def tearDown(self):
