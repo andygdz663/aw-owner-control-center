@@ -1,7 +1,7 @@
 """QA-only interactive enrollment and receive UI; no owner credentials."""
 import ctypes as C
 from ctypes import wintypes as W
-import json, os, re, uuid, tkinter as tk
+import json, os, re, uuid, queue, threading, tkinter as tk
 from tkinter import ttk, messagebox
 from pathlib import Path
 from device_receiver import call, receive
@@ -39,17 +39,26 @@ def enroll(code):
     with STATE.open("x",encoding="utf-8") as f:json.dump(obj,f);f.flush();os.fsync(f.fileno())
     return ident
 
-def sync():
+def credentials():
     obj=json.loads(STATE.read_text(encoding="utf-8-sig"))
     if obj["origin"]!=BASE or obj["device"]!=device_code():raise ValueError("Enrollment mismatch")
     token=protect(bytes.fromhex(obj["token"]),True).decode("utf-16-le")
+    return obj,token
+
+def heartbeat():
+    _,token=credentials()
+    if call(BASE,"heartbeat",{"app_version":"010P"},token).get("ok") is not True:
+        raise ValueError("Heartbeat not acknowledged")
+
+def sync():
+    obj,token=credentials()
     status=receive(BASE,token,obj["device"],INBOX)
     if status in ("staged","unchanged"):
         return status+" / "+apply(INBOX/"latest.json",TARGET,obj["device"])
     return status
 
 def main():
-    w=tk.Tk();w.title("AW Device Receiver - QA");w.geometry("520x245")
+    w=tk.Tk();w.title("AW Device Receiver - QA");w.geometry("520x290")
     f=ttk.Frame(w,padding=18);f.pack(fill="both",expand=True)
     ttk.Label(f,text="Connect this Windows profile to Owner Control Center").pack(anchor="w")
     ttk.Label(f,text="Create a fresh pairing code in the owner dashboard.").pack(anchor="w",pady=(8,4))
@@ -65,6 +74,22 @@ def main():
     ttk.Button(f,text="Enroll device",command=pair).pack(anchor="w",pady=5)
     ttk.Button(f,text="Receive and activate",command=fetch).pack(anchor="w",pady=5)
     ttk.Label(f,textvariable=status,wraplength=470).pack(anchor="w",pady=8)
+    presence=tk.StringVar(value="Checking connection…")
+    ttk.Label(f,textvariable=presence).pack(anchor="w")
+    results=queue.Queue()
+    def pulse_worker():
+        try:
+            heartbeat();results.put("Online — heartbeat acknowledged")
+        except Exception:results.put("Offline — heartbeat not acknowledged")
+    def poll():
+        try:presence.set(results.get_nowait())
+        except queue.Empty:w.after(250,poll);return
+        w.after(25000,pulse)
+    def pulse():
+        if not STATE.exists():
+            presence.set("Not enrolled");w.after(3000,pulse);return
+        threading.Thread(target=pulse_worker,daemon=True).start();w.after(250,poll)
+    w.after(0,pulse)
     w.mainloop()
 
 if __name__=="__main__":main()
