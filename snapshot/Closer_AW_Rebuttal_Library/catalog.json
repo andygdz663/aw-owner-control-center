@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "library_name": "Closer AW — Rebuttal Library",
+  "description": "Editable scripts; all entries remain DRAFT until explicitly reviewed and approved.",
+  "rebuttals": [
+    {
+      "id": "AFF-001",
+      "objection_id": "cant_afford_it",
+      "title": "Unexpected Repair",
+      "file": "01_Drafts/I_Cant_Afford_It/01_Unexpected_Repair_PRIMARY.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "AFF-002",
+      "objection_id": "cant_afford_it",
+      "title": "Paycheck-to-Paycheck",
+      "file": "01_Drafts/I_Cant_Afford_It/02_Paycheck_to_Paycheck_SECONDARY.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "AFF-003",
+      "objection_id": "cant_afford_it",
+      "title": "$200 Deductible Comparison",
+      "file": "01_Drafts/I_Cant_Afford_It/03_Deductible_Comparison_RESERVE.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "AFF-004",
+      "objection_id": "cant_afford_it",
+      "title": "Cost of Waiting",
+      "file": "01_Drafts/I_Cant_Afford_It/04_Cost_of_Waiting_RESERVE.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "AFF-ES-001",
+      "objection_id": "cant_afford_it",
+      "title": "Reparacion inesperada (Spanish primary)",
+      "language": "es",
+      "translation_of": "AFF-001",
+      "file": "01_Drafts/I_Cant_Afford_It/05_Reparacion_Inesperada_ES_PRINCIPAL.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "THK-001",
+      "objection_id": "think_about_it",
+      "title": "Money concern",
+      "file": "01_Drafts/I_Want_To_Think_About_It/01_LEFT_Money_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "THK-002",
+      "objection_id": "think_about_it",
+      "title": "Spouse review",
+      "file": "01_Drafts/I_Want_To_Think_About_It/02_UP_Spouse_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "WHY-001",
+      "objection_id": "why_calling",
+      "title": "Why are you calling",
+      "file": "01_Drafts/Why_Are_You_Calling/05_Why_Are_You_Calling_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "COV-001",
+      "objection_id": "already_covered",
+      "title": "Factory warranty why now",
+      "file": "01_Drafts/I_Already_Have_Coverage/06_Factory_Warranty_Why_Get_It_Now_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "CAR-001",
+      "objection_id": "care_for_car",
+      "title": "Maintenance",
+      "file": "01_Drafts/I_Take_Good_Care_Of_My_Car/07A_Maintenance_PRIMARY_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "CAR-002",
+      "objection_id": "care_for_car",
+      "title": "Repair cost",
+      "file": "01_Drafts/I_Take_Good_Care_Of_My_Car/07C_Repair_Cost_SECONDARY_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "CAR-003",
+      "objection_id": "care_for_car",
+      "title": "Insurance comparison",
+      "file": "01_Drafts/I_Take_Good_Care_Of_My_Car/07B_Insurance_RESERVE_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "INF-001",
+      "objection_id": "send_information",
+      "title": "Send information first",
+      "file": "01_Drafts/Send_Me_Information_First/08A_Send_Me_Information_First_PRIMARY_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "BUD-001",
+      "objection_id": "on_budget",
+      "title": "Family budget",
+      "file": "01_Drafts/Im_On_A_Budget/09B_Im_On_A_Budget_PRIMARY_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "CBK-001",
+      "objection_id": "callback_request",
+      "title": "Can you call me back?",
+      "file": "01_Drafts/Callback_Request/04_Callback_Request_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "NIN-001",
+      "objection_id": "not_interested",
+      "title": "I'm not interested — payment concern clarification",
+      "file": "01_Drafts/Im_Not_Interested/04_Im_Not_Interested_EN_DRAFT.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "USR-3CB951151F9F4A1B",
+      "objection_id": "not_interested",
+      "title": "Dont need it",
+      "file": "01_Drafts/Additional_Rebuttals/not_interested/USR-3CB951151F9F4A1B.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "USR-8327FE9AEEA54097",
+      "objection_id": "not_interested",
+      "title": "I'M ON A BUDGET / FAMILY BUDGET",
+      "file": "01_Drafts/Additional_Rebuttals/not_interested/USR-8327FE9AEEA54097.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "USR-D9DBB6D2E94743FC",
+      "objection_id": "not_interested",
+      "title": "I'M ON A BUDGET / FAMILY BUDGET",
+      "file": "01_Drafts/Additional_Rebuttals/not_interested/USR-D9DBB6D2E94743FC.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "USR-2C51CB82D8BF4477",
+      "objection_id": "already_covered",
+      "title": "Powertrain warranty",
+      "file": "01_Drafts/Additional_Rebuttals/already_covered/USR-2C51CB82D8BF4477.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "USR-DDA01E14E2E843DA",
+      "objection_id": "already_covered",
+      "title": "I already have powertrain coverage - ARQ",
+      "file": "01_Drafts/Additional_Rebuttals/already_covered/USR-DDA01E14E2E843DA.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "USR-7A3493F949994B80",
+      "objection_id": "already_covered",
+      "title": "UNIVERSAL THIRD-PARTY RELIEF",
+      "file": "01_Drafts/Additional_Rebuttals/already_covered/USR-7A3493F949994B80.txt",
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null
+    }
+  ]
+}

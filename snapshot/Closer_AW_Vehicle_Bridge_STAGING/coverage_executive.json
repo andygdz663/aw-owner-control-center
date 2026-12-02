@@ -1,0 +1,510 @@
+{
+  "plan": "Executive - MBA Financial",
+  "form": "GEN.FT.EXE.072226",
+  "rows": [
+    {
+      "part": "Frame and body panels",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Sheet metal and bright metal",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Bumpers",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Moldings and trim",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Upholstery fabric carpeting",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Rubber body parts",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Glass and windshield",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Weather stripping",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Body tubing",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Body seals and gaskets",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Body plastic and framing",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Welds",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Exhaust system",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Diesel emissions filter elements",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Evaporative emissions canister",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Spark plugs",
+      "status": "excluded",
+      "page": "6",
+      "aliases": "coil ignition"
+    },
+    {
+      "part": "Spark plug wires",
+      "status": "excluded",
+      "page": "6",
+      "aliases": "coil ignition"
+    },
+    {
+      "part": "Glow plugs",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Carburetor",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Distributor cap and rotor",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Buttons handles door hinges",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Struts",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Strut bearings mounts housing",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Shock absorbers",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Seat belts and retractors",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Restraint belts",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Brake pads",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Brake drums",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Brake rotors",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Brake shoes",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Wheel balancing",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Serpentine belt",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "V-belts",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Hoses",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Wiper blades",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Keyless entry transmitters",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Remote CD changers",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Winch",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Battery and cables",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Clock spring",
+      "status": "excluded",
+      "page": "6",
+      "aliases": "coil"
+    },
+    {
+      "part": "Lighting lenses and bulbs",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Headlight assemblies",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Tail light assemblies",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "LED lighting",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Sealed beams",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Wheels and wheel covers",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Paint and cosmetic effects",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Canvas fiberglass vinyl fabric tops",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "CB radios",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Aftermarket audio",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Clutch friction disc",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Pressure plate",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Throw-out bearing",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Pilot bearing",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Catalytic converter",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Diesel emissions systems and components",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Oil changes",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Tire rotations",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Wheel alignment",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Battery replacement",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Hybrid battery",
+      "status": "excluded",
+      "page": "6",
+      "aliases": "bateria hibrida"
+    },
+    {
+      "part": "12-volt battery",
+      "status": "excluded",
+      "page": "6",
+      "aliases": ""
+    },
+    {
+      "part": "Engine",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": "motor"
+    },
+    {
+      "part": "Transmission",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": "transmision"
+    },
+    {
+      "part": "Alternator",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Starter",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Water pump",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Radiator",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Fuel pump",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Fuel injectors",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Air conditioning compressor (A/C)",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": "ac aire acondicionado"
+    },
+    {
+      "part": "Power steering pump",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Power window motor",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Ignition coil",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": "bobina"
+    },
+    {
+      "part": "Ignition coil pack",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": "bobinas"
+    },
+    {
+      "part": "ABS pump",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "ECM engine control module",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Drive axle",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Transfer case",
+      "status": "eligible",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Suspension coil spring",
+      "status": "verify",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Hybrid inverter",
+      "status": "verify",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Electric drive motor",
+      "status": "verify",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Hybrid transmission",
+      "status": "verify",
+      "page": "6-7",
+      "aliases": ""
+    },
+    {
+      "part": "Engine seals and gaskets",
+      "status": "verify",
+      "page": "6-7",
+      "aliases": ""
+    }
+  ]
+}

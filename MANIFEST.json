@@ -1,0 +1,30 @@
+{
+  "Closer_AW pop up.zip": {
+    "sha256": "1ca0c1b4b0a9b72af29fbe462d630a2707392dc58059975882edbecaace7c950",
+    "bytes": 68593
+  },
+  "Closer-AW-Rebuttal-Manual-Preview.zip": {
+    "sha256": "33dc7e970edd42c4e4033ba4a2397cbe60fd0dfe151013a9b2edd8e9de7d8ecc",
+    "bytes": 71347
+  },
+  "CloserAW-VehicleBridge-010N-Prototype.zip": {
+    "sha256": "f45a7f2ade748b9e988d9903a813276dd2ab5cb222625723b826469a9bdf96e4",
+    "bytes": 79757
+  },
+  "CloserAW-VehicleBridge-010O-Enforcement.zip": {
+    "sha256": "8228925fd91064112d5a2fda5c5d980603582529d3441c4f723ee6a1ba928de4",
+    "bytes": 82399
+  },
+  "CloserAW-VehicleBridge-010O-Import-Staging.zip": {
+    "sha256": "0c876319ec5f8fd2db197b7709e43138acf208a7735f9fe9cbdee28156a539b8",
+    "bytes": 132070
+  },
+  "CloserAW-VehicleBridge-010O-Issuance-Staging.zip": {
+    "sha256": "393ef9bc1427cfe4738773f0567d703243cb7a737426c86e8fd15a40c993653f",
+    "bytes": 87264
+  },
+  "Closer-AW-Rebuttal-Protected-Staging.zip": {
+    "sha256": "0d800ed7cb9d36a9140463b101fa73bf8327fe74d7ca194efafa68a2ca113ed6",
+    "bytes": 77251
+  }
+}

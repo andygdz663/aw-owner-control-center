@@ -1,0 +1,16 @@
+CLOSER AW - GUIA RAPIDA EN ESPANOL
+
+OBJECION: "NO ME ALCANZA" / "NO PUEDO PAGARLO"
+
+Borrador principal en espanol:
+  01_Drafts\I_Cant_Afford_It\05_Reparacion_Inesperada_ES_PRINCIPAL.txt
+
+ID para la futura ventana emergente: AFF-ES-001
+Prioridad en espanol: principal
+Version inglesa principal: AFF-001 (no modificada)
+
+Puedes editar el archivo TXT en Bloc de notas.
+La configuracion de prioridad para espanol esta en:
+  03_Popup_Config\popup_order_es.json
+
+ATENCION: Es un borrador. No esta conectado al sistema en vivo ni aprobado para mostrarse automaticamente en llamadas. Los montos de reparacion son ejemplos, no cotizaciones verificadas.

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "active_in_live_copilot": false,
+  "purpose": "Future popup selection order; currently for drafting and manual preview only.",
+  "selection_policy": "Only explicitly approved and verified scripts may be loaded by a future live integration.",
+  "objections": {
+    "cant_afford_it": {
+      "display_name": "I can't afford it",
+      "trigger_phrases": [
+        "I can't afford it",
+        "I can't afford another bill",
+        "It's too expensive",
+        "I don't have the money"
+      ],
+      "primary_id": "AFF-001",
+      "secondary_id": "AFF-002",
+      "reserve_ids": [
+        "AFF-003",
+        "AFF-004"
+      ],
+      "manual_override_allowed": true
+    },
+    "think_about_it": {
+      "display_name": "I want to think about it",
+      "trigger_phrases": [
+        "I want to think about it"
+      ],
+      "primary_id": "THK-001",
+      "secondary_id": "THK-002",
+      "reserve_ids": [],
+      "manual_override_allowed": true
+    },
+    "why_calling": {
+      "display_name": "Why are you calling",
+      "trigger_phrases": [
+        "Why are you calling",
+        "Why do I need this"
+      ],
+      "primary_id": "WHY-001",
+      "secondary_id": null,
+      "reserve_ids": [],
+      "manual_override_allowed": true
+    },
+    "already_covered": {
+      "display_name": "I already have coverage",
+      "trigger_phrases": [
+        "I have factory warranty",
+        "I already have coverage"
+      ],
+      "primary_id": "COV-001",
+      "secondary_id": "USR-2C51CB82D8BF4477",
+      "reserve_ids": [
+        "USR-DDA01E14E2E843DA",
+        "USR-7A3493F949994B80"
+      ],
+      "manual_override_allowed": true
+    },
+    "care_for_car": {
+      "display_name": "I take good care of my car",
+      "trigger_phrases": [
+        "I take good care of my car",
+        "I maintain my car"
+      ],
+      "primary_id": "CAR-001",
+      "secondary_id": "CAR-002",
+      "reserve_ids": [
+        "CAR-003"
+      ],
+      "manual_override_allowed": true
+    },
+    "send_information": {
+      "display_name": "Send me information first",
+      "trigger_phrases": [
+        "Can you send me information first",
+        "Send me the paperwork"
+      ],
+      "primary_id": "INF-001",
+      "secondary_id": null,
+      "reserve_ids": [],
+      "manual_override_allowed": true
+    },
+    "on_budget": {
+      "display_name": "I'm on a budget",
+      "trigger_phrases": [
+        "I'm on a budget",
+        "Fixed income",
+        "Tight budget"
+      ],
+      "primary_id": "BUD-001",
+      "secondary_id": null,
+      "reserve_ids": [],
+      "manual_override_allowed": true
+    },
+    "callback_request": {
+      "display_name": "Can you call me back?",
+      "trigger_phrases": [
+        "Can you call me back?",
+        "Can I call you back?"
+      ],
+      "primary_id": "CBK-001",
+      "secondary_id": null,
+      "reserve_ids": [],
+      "manual_override_allowed": true
+    },
+    "not_interested": {
+      "display_name": "I'm not interested",
+      "trigger_phrases": [
+        "I'm not interested"
+      ],
+      "primary_id": "NIN-001",
+      "secondary_id": "USR-3CB951151F9F4A1B",
+      "reserve_ids": [
+        "USR-8327FE9AEEA54097",
+        "USR-D9DBB6D2E94743FC"
+      ],
+      "manual_override_allowed": true,
+      "safety_note": "Never present after firm refusal, opt-out, or do-not-call request"
+    }
+  }
+}
