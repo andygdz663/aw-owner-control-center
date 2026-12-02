@@ -40,7 +40,7 @@ def call(base, op, payload, token=None):
 def receive(base, token, device, inbox, *, request=call):
     if not re.fullmatch(r"[a-f0-9]{64}", device):
         raise ValueError("Invalid application device code")
-    if request(base, "heartbeat", {"app_version":"010P"}, token).get("ok") is not True:
+    if request(base, "heartbeat", {"app_version":"010Q|device="+device}, token).get("ok") is not True:
         raise ValueError("Heartbeat not acknowledged")
     items = request(base, "fetch-license", {}, token).get("licenses")
     if not isinstance(items, list):
