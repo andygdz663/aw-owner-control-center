@@ -106,7 +106,8 @@ class handler(BaseHTTPRequestHandler):
      device=field('id',100); code=field('device_code',64)
      if not re.fullmatch(r'(?:[A-F0-9]{5}(?:-[A-F0-9]{5}){4}|[a-f0-9]{64})',code): return done(400,{'error':'Invalid device code'})
      if not q('SELECT id FROM devices WHERE id=%s AND revoked_at IS NULL FOR UPDATE',(device,)).fetchone(): return done(404,{'error':'Device not found'})
-     if not q('INSERT INTO device_license_binding VALUES (%s,%s) ON CONFLICT DO NOTHING',(device,code)).rowcount: return done(409,{'error':'Binding already exists'})
+     if q('SELECT 1 FROM device_license_binding WHERE device_id=%s AND device_code=%s',(device,code)).fetchone(): return done(200,{'ok':True,'unchanged':True})
+     if not q('INSERT INTO device_license_binding VALUES (%s,%s) ON CONFLICT DO NOTHING',(device,code)).rowcount: return done(409,{'error':'Different device binding already exists'})
      return done(200,{'ok':True})
     if op=='queue-license' and post:
      envelope=field('envelope',8192); code=field('device_code',64); device=field('id',100)
@@ -119,7 +120,7 @@ class handler(BaseHTTPRequestHandler):
     if op=='create-pair' and post:
      t=secrets.token_urlsafe(18); q('DELETE FROM pairs WHERE expiry<=%s',(now,)); q('INSERT INTO pairs VALUES (%s,%s)',(digest(t),now+600)); return done(200,{'pairing_code':t})
     if op=='devices' and not post:
-     rows=q('SELECT id,label,platform,app_version,last_seen,revoked_at FROM devices ORDER BY label').fetchall()
+     rows=q('SELECT d.id,d.label,d.platform,d.app_version,d.last_seen,d.revoked_at,b.device_code AS bound_device_code FROM devices d LEFT JOIN device_license_binding b ON b.device_id=d.id ORDER BY d.label').fetchall()
      for d in rows:
       d['online']=not d['revoked_at'] and now-d['last_seen']<90
       for k in ('last_seen','revoked_at'): d[k]=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(d[k])) if d[k] else None
