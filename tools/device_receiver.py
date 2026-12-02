@@ -14,7 +14,7 @@ def origin(value):
     if (u.scheme != "https" or not u.hostname or u.username or u.password
         or u.port is not None or u.path not in ("", "/") or u.query or u.fragment
         or not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,63}", u.hostname)
-        or u.hostname.endswith(".vercel.app") or u.hostname == "vercel.app"):
+        or (u.hostname.endswith(".vercel.app") and u.hostname != "aw-device-gateway-staging-1jm4yknzn-andygdz93-9655s-projects.vercel.app") or u.hostname == "vercel.app"):
         raise ValueError("Approved custom HTTPS gateway required")
     return "https://" + u.hostname
 
