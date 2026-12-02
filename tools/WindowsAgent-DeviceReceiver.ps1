@@ -11,7 +11,7 @@ $python=Join-Path $root '.venv\Scripts\python.exe'
 $receiver=Join-Path $root 'device_receiver.py'
 $inbox=Join-Path $env:LOCALAPPDATA 'CloserAW-License-Inbox'
 $u=[uri]$ApprovedOrigin
-if($u.Scheme -ne 'https' -or $u.Host -like '*.vercel.app' -or $u.UserInfo -or $u.Query -or $u.Fragment -or $u.AbsolutePath -ne '/' -or !$u.IsDefaultPort){throw 'Approved custom HTTPS gateway required'}
+if($u.Scheme -ne 'https' -or ($u.Host -like '*.vercel.app' -and $u.Host -cne 'aw-device-gateway-staging-1jm4yknzn-andygdz93-9655s-projects.vercel.app') -or $u.UserInfo -or $u.Query -or $u.Fragment -or $u.AbsolutePath -ne '/' -or !$u.IsDefaultPort){throw 'Approved custom HTTPS gateway required'}
 $base=$u.GetLeftPart([UriPartial]::Authority)
 function Invoke-Receiver([string[]]$Arguments,[Security.SecureString]$Secret){
  $ptr=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($Secret)
