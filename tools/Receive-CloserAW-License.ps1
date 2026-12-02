@@ -3,7 +3,7 @@ param(
  [Parameter(Mandatory=$true)][ValidatePattern('^[a-f0-9]{64}$')][string]$DeviceCode
 )
 $ErrorActionPreference = 'Stop'
-if ($ApiBase.Scheme -ne 'https' -or $ApiBase.Host -notmatch '^aw-owner-010e-lifecycle-lab-[a-z0-9-]+\.vercel\.app$' -or $ApiBase.UserInfo -or $ApiBase.Query -or $ApiBase.Fragment -or $ApiBase.AbsolutePath -ne '/') { throw 'Only the isolated HTTPS lab is allowed.' }
+if ($ApiBase.Scheme -ne 'https' -or $ApiBase.Host -cne 'aw-owner-010e-lifecycle-m2vw10pjc-andygdz93-9655s-projects.vercel.app' -or $ApiBase.UserInfo -or $ApiBase.Query -or $ApiBase.Fragment -or $ApiBase.AbsolutePath -ne '/') { throw 'Only the isolated HTTPS lab is allowed.' }
 $secret = Read-Host 'Registered device bearer token' -AsSecureString
 $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secret)
 try {
