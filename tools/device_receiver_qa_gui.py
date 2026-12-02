@@ -46,8 +46,8 @@ def credentials():
     return obj,token
 
 def heartbeat():
-    _,token=credentials()
-    if call(BASE,"heartbeat",{"app_version":"010P"},token).get("ok") is not True:
+    obj,token=credentials()
+    if call(BASE,"heartbeat",{"app_version":"010Q|device="+obj["device"]},token).get("ok") is not True:
         raise ValueError("Heartbeat not acknowledged")
 
 def sync():
@@ -79,7 +79,9 @@ def main():
     results=queue.Queue()
     def pulse_worker():
         try:
-            heartbeat();results.put("Online — heartbeat acknowledged")
+            heartbeat()
+            try: results.put("Online — "+sync())
+            except Exception: results.put("Online — license sync failed; retrying")
         except Exception:results.put("Offline — heartbeat not acknowledged")
     def poll():
         try:presence.set(results.get_nowait())
