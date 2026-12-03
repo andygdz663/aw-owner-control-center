@@ -1,6 +1,8 @@
 """Product capabilities are evidence, not promises. Never infer scheme from device shape."""
 from datetime import datetime, timezone
 import hashlib
+import base64
+import json
 from api.ed25519_license import verify_ed25519
 from api.license_verify import verify_license
 
@@ -25,3 +27,14 @@ def verify_artifact(product, envelope, device, *, now=None):
 def renewal_allowed(current_expiry, candidate_expiry):
     # Equal expiry cannot extend access and is reserved for identical retries.
     return candidate_expiry > current_expiry
+
+
+def artifact_issued_at(product, envelope):
+    p=json.loads(envelope)['payload']
+    if product=='copilot':
+        p=json.loads(base64.b64decode(p,validate=True))
+        dt=datetime.fromisoformat(p['issuedUtc'])
+        if dt.tzinfo is None: raise ValueError('timezone')
+        return dt.timestamp()
+    if product=='protected' and type(p['issued_at']) is int: return p['issued_at']
+    raise ValueError('invalid timestamp')
