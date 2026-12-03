@@ -46,7 +46,7 @@ The separate `aw-owner-v1-device-gateway-staging` project serves an explicit dev
 
 ## Remaining owner inputs
 
-Supply `AW-Owner-Control-Center-Design.html`; complete owner-local fresh signing for the verified QA profile; create/connect the separate AW Stripe business account and sandbox; establish product-specific source/trust and release approvals. The QA profile is now online and V1 enrollment/preflight is verified; real renewal activation, automatic startup and cross-profile DPAPI rejection under a second Windows account remain unverified. No customer install, live billing or production promotion is authorized by this checkpoint.
+The owner approved the image-based dashboard; complete current staging sign-in and owner-local fresh signing for the verified QA profile; create/connect the separate AW Stripe business account and sandbox; establish product-specific source/trust and release approvals. The QA profile is now online and V1 enrollment/preflight is verified; real renewal activation, automatic startup and cross-profile DPAPI rejection under a second Windows account remain unverified. No customer install, live billing or production promotion is authorized by this checkpoint.
 
 ## Verified manual QA receiver
 

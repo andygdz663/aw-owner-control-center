@@ -57,3 +57,7 @@ Pending signed requests expire with an audit event when a replacement request is
 ## Stripe boundary
 
 POST `stripe-webhook` verifies Stripe's signature over the exact raw body and rejects live events. It is disabled without a separate AW account, `rk_test_` restricted key and endpoint secret. Easy finder's existing account is explicitly rejected. Valid events enter PENDING_RECONCILIATION; duplicates are idempotent. Reconciliation verifies account identity, retrieves the event and current invoice through StripeClient GET methods and stores minimal fields. Unsupported event adapters, subscription synchronization and invoice-to-product signing-request mapping remain blocked. No live billing, subscription creation, cancellation, refund, tax or payout APIs are called.
+
+## Dashboard query additions (checkpoint 013)
+
+Device search covers label, registration UUID, product and profile/device hashes. Request search covers company, request UUID, registration UUID, product and signed license ID. Requests accept an optional `customer_id` UUID filter applied server-side before pagination; wrong customer IDs do not reveal other customers' requests. Device connection status uses the saved heartbeat threshold. These reads retain owner session authorization and parameterized SQL.

@@ -1,0 +1,57 @@
+{
+  "runtime_commit": "f6cd7a08c9350a1ab6650e096307c89d88b529f9",
+  "deployment_id": "dpl_8bHQBHjp4LyopKBgiNJCshDxAQJS",
+  "target": "staging",
+  "origin": "https://aw-owner-control-center-v1-staging.vercel.app",
+  "checks": {
+    "index.html": {
+      "http": 200,
+      "source_sha256": "c6e25d7c21b8f7870a6eb14ff159a337d090ca440617e62f0d1c3ab930052be7"
+    },
+    "owner.js": {
+      "http": 200,
+      "source_sha256": "793b90fb0e7aec39b62380b75b07fe40284d95db745711b1e0f2153d633068bb"
+    },
+    "owner-utils.js": {
+      "http": 200,
+      "source_sha256": "0ed09572f734baae6f35feaaee81c190c8cc517b62943232ae5821e7a3149eae"
+    },
+    "owner.css": {
+      "http": 200,
+      "source_sha256": "88623b0268044a526c0888a3e28c4c407038c2500a77f0dde72c0b4d138cffd3"
+    },
+    "icon.svg": {
+      "http": 200,
+      "source_sha256": "470a99f5d9f4305072451d573a78fb9db907e50c6188a3f3bfcee744ae7f78b9"
+    },
+    "app.webmanifest": {
+      "http": 200,
+      "source_sha256": "ed434291b23c80633a3bf849774e010e657827bd2cb86313a56a25e876968ae2"
+    },
+    "sw.js": {
+      "http": 200,
+      "source_sha256": "44177345d48942c7bf90144bc65991603ba1b3525bc7aa2d90487c4c90f66001"
+    },
+    "session": {
+      "http": 401,
+      "cache": "no-store"
+    },
+    "v1-overview": {
+      "http": 401,
+      "cache": "no-store"
+    },
+    "v1-devices": {
+      "http": 401,
+      "cache": "no-store"
+    },
+    "v1-customers": {
+      "http": 401,
+      "cache": "no-store"
+    },
+    "v1-requests": {
+      "http": 401,
+      "cache": "no-store"
+    }
+  },
+  "authenticated_browser_acceptance": "BLOCKED pending owner current sign-in"
+}
