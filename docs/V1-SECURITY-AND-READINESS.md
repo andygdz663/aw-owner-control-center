@@ -5,8 +5,8 @@ December 2, 2026 — America/Tijuana. Overall disposition: **NOT READY FOR PRODU
 ## Evidence
 
 - Baseline: 25 existing tests passed before implementation.
-- Final automated run: 56 tests passed, including pinned isolated PostgreSQL, actual HTTP authentication, synthetic crypto, transactional lifecycle, Stripe fixtures, local atomic rollback and device-only route tests. `evidence/v1-tests.xml` is the machine-readable result.
-- Deployed acceptance: 29 HTTP checks passed across the protected owner preview and separate device gateway; status-only evidence is in `evidence/v1-preview-smoke.json`.
+- Final automated run: 60 tests passed, including pinned isolated PostgreSQL, actual HTTP authentication, synthetic crypto, transactional lifecycle, Stripe fixtures, local atomic rollback and device-only route tests. `evidence/v1-tests.xml` is the machine-readable result.
+- Deployed acceptance: 31 HTTP checks passed across the protected owner preview and separate device gateway; status-only evidence is in `evidence/v1-preview-smoke.json`.
 - Original table counts on the child remained devices=20, deliveries=9, bindings=4, administrative lifecycle licenses=2. No updates/deletes were issued against these original data tables. These checks establish counts, not a full content-hash comparison.
 - New owner/device/pairing roles passed identity/property checks and were denied deletion of original devices. Runtime rejects mismatched role and environment marker.
 - Signed test fixtures use newly generated in-memory synthetic keys. Original Ed25519 public bytes are unchanged. No original private key or passphrase was accessed.
@@ -25,7 +25,8 @@ VERIFIED means the named behavior has the evidence above; it does not mean the e
 | Additive migrations | VERIFIED | Applied on child; role-denial and original-count checks passed |
 | Database content-hash preservation / restore rehearsal | NOT IMPLEMENTED | Counts only; rollback uses code disablement and retained additive data |
 | Password/TOTP login, MFA replay protection | VERIFIED | New staging identity; original authentication unchanged elsewhere |
-| HTTP-only cookies, session expiry, CSRF, logout locking | VERIFIED | Cookie flags/guards/logout tested; full 30-minute wall-clock expiry not waited out |
+| HTTP-only cookies, CSRF, logout locking | VERIFIED | Cookie flags, guards and post-logout denial tested |
+| Session expiration | IMPLEMENTED BUT UNTESTED | Thirty-minute server expiry implemented; expiration boundary not separately exercised |
 | Login and device rate limiting | IMPLEMENTED BUT UNTESTED | Persistent SQL limits implemented; exhaustive burst/load acceptance not run |
 | Server authorization, parameterized SQL, restricted roles | VERIFIED | Functional positive/negative tests; no penetration-audit claim |
 | New device enrollment and exact-profile binding | VERIFIED | Synthetic local/HTTP/cloud; no silent hardware/profile reassignment |

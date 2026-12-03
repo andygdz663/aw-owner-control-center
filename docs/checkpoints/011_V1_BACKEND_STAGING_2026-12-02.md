@@ -5,15 +5,15 @@ Local date December 2, 2026 (America/Tijuana). Protocol: initialize/resume/audit
 ## Source and environments
 
 - Repository: `andygdz663/aw-owner-control-center`; feature branch `feat/aw-owner-control-center-v1`.
-- Base: `2f149bceed7d98e3ca467294c8c43f23f89eba1e`. Implemented core commit `dbc27b781907d1890c3a1d709da3cab0f77dd5a2`; Vercel discovery fix `af2d6458f5ac7d6bae8f13d7ad9753b1ec71d26c`; owner/gateway namespace fix `52812ca47af29d5a9c9a7d2f4e3f270843550e3e`.
-- Verified owner deployment `dpl_EEYYN1HyyaBiAWmzBo3QbYy8Liwi`, target=staging, READY. Stable new alias: https://aw-owner-control-center-v1-staging.vercel.app . Existing Vercel owner-page protection retained.
+- Base: `2f149bceed7d98e3ca467294c8c43f23f89eba1e`. Implemented core commit `dbc27b781907d1890c3a1d709da3cab0f77dd5a2`; Vercel discovery fix `af2d6458f5ac7d6bae8f13d7ad9753b1ec71d26c`; owner/gateway namespace fix `52812ca47af29d5a9c9a7d2f4e3f270843550e3e`; final deployed runtime `4ed4411bf300600ca758d8aba9f22d82e0118af1` adds input-validation hardening. Subsequent evidence-only commits do not change the deployed owner runtime.
+- Verified owner deployment `dpl_4UGxppoutopHb3hxJJp9JgFJJGmR`, target=staging, READY. Stable new alias: https://aw-owner-control-center-v1-staging.vercel.app . Existing Vercel owner-page protection retained.
 - Verified device-only deployment `dpl_7iGkS3Gyoh5JXSwDkSCDWYhUfwZn`, target=staging, READY. New alias: https://aw-owner-v1-device-gateway-staging.vercel.app . Source projection produced by `tools/gateway_source_manifest.py`; no owner secrets/owner database URL deployed there.
 - Neon child `br-weathered-tree-bfncr6h7`, parent `br-wandering-grass-bf2msomx`, project `odd-tooth-11945646`, database `aw_owner`; new schema `aw_v1`, three new restricted roles and preview-only credentials. Parent branch untouched.
 - Terminal Git push was denied because its configured identity was `andygdz93-dev`. Publication used the authorized GitHub connector; local source tree matched the remotely created core tree.
 
 ## Acceptance evidence
 
-25 baseline tests passed; final suite 56 passed. Twenty-nine protected-owner/device-gateway deployed HTTP checks passed. Tests include original/synthetic license formats, duplicate enrollment, identity/role denial, MFA replay, CSRF, cookie/logout behavior, signing approval/import, downgrade protection, idempotent delivery, receipt versus activation, nonce replay/conflict checks, receiver access suspension/revocation, atomic rollback and Stripe fixtures. Synthetic records on the new child are explicitly labeled; no customer device was enrolled or installed.
+25 baseline tests passed; final suite 60 passed. Thirty-one protected-owner/device-gateway deployed HTTP checks passed. Tests include original/synthetic license formats, duplicate enrollment, identity/role denial, MFA replay, CSRF, cookie/logout behavior, signing approval/import, downgrade protection, idempotent delivery, receipt versus activation, nonce replay/conflict checks, receiver access suspension/revocation, atomic rollback and Stripe fixtures. Synthetic records on the new child are explicitly labeled; no customer device was enrolled or installed.
 
 Original child table counts remained 20 devices, nine deliveries, four bindings and two administrative lifecycle rows. Signature keys were synthetic in tests; no original private signing key or passphrase was accessed. Desktop/mobile screenshots show the retained login page; mobile width 390 has no horizontal overflow.
 

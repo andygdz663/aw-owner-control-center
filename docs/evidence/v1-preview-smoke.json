@@ -69,6 +69,14 @@
       "status": 403,
       "expected": 403
     },
+    "non_ascii_csrf_rejected": {
+      "status": 403,
+      "expected": 403
+    },
+    "malformed_product_rejected": {
+      "status": 400,
+      "expected": 400
+    },
     "invalid_device_token": {
       "status": 401,
       "expected": 401
