@@ -1,0 +1,33 @@
+{
+  "reviewed_at": "2026-12-03",
+  "fixture_origin": "http://localhost:8842",
+  "fixture_only": true,
+  "staging_authenticated_browser_acceptance": "BLOCKED: deployed password/TOTP changed after saved local QA configuration; current credentials were not read, reset or weakened",
+  "checks": {
+    "twelve_module_navigation": true,
+    "dark_overview": true,
+    "light_customer_workspace": true,
+    "customer_edit_submit_and_render": true,
+    "license_review_distinct_lifecycle": true,
+    "owner_approval_metadata_download": true,
+    "invalid_json_import_error": true,
+    "settings_save_and_render": true,
+    "notification_acknowledgment": true,
+    "copilot_separate_product_page_and_disabled_actions": true,
+    "mobile_device_cards_and_countdown": true,
+    "mobile_drawer_inert_when_closed": true,
+    "mobile_drawer_open_and_route": true,
+    "mobile_document_no_horizontal_overflow": true,
+    "console_errors": 0
+  },
+  "screenshots": [
+    "v1-dashboard-desktop-fixture.jpg",
+    "v1-dashboard-business-fixture.jpg",
+    "v1-dashboard-mobile-fixture.jpg"
+  ],
+  "limitations": [
+    "Synthetic UI server does not establish deployed authentication, database persistence or license acceptance",
+    "Backend persistence and crypto use separate isolated-database tests",
+    "Physical Android install and push notifications not verified"
+  ]
+}

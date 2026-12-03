@@ -18,7 +18,6 @@ def verify_license(envelope,device,now=None,public_key=None):
         if len(s)!=132: raise ValueError('signature length')
         key.verify(utils.encode_dss_signature(int.from_bytes(s[:66],'big'),int.from_bytes(s[66:],'big')),p,ec.ECDSA(hashes.SHA512()))
         d=json.loads(p,object_pairs_hook=unique_pairs); issued=datetime.fromisoformat(d['issuedUtc']); expires=datetime.fromisoformat(d['expiresUtc'])
-        if not isinstance(d['customer'],str) or not 1<=len(d['customer'].strip())<=200: raise ValueError('customer')
         if issued.tzinfo is None or expires.tzinfo is None or (expires-issued).total_seconds() not in (86400,604800,2592000): raise ValueError('duration')
         if d['product']!='AW-COPILOT-ASSIST-V6.5' or not re.fullmatch(r'[A-F0-9]{5}(?:-[A-F0-9]{5}){4}',device) or d['device']!=device or not issued<=now<expires or not re.fullmatch(r'[a-f0-9]{32}',d['licenseId']): raise ValueError('license mismatch')
         return d

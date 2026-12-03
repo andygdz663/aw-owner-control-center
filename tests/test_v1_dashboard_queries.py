@@ -18,7 +18,10 @@ def test_dashboard_search_and_customer_isolation():
    d=registrations[0]
    exact=owner(c,'devices',False,{}, {'search':[str(d['id'])]})['devices']
    assert len(exact)==1 and exact[0]['id']==d['id']
+   for customer in customers:
+    c.execute("INSERT INTO aw_v1.requests(id,device_id,customer_id,product,company,days,state,idempotency_key) VALUES(%s,%s,%s,'protected','Synthetic customer isolation',7,'REJECTED',%s)",(uuid.uuid4(),d['id'],customer,uuid.uuid4()))
   for customer in customers:
-   assert all(str(r['customer_id'])==str(customer) for r in owner(c,'requests',False,{}, {'customer_id':[str(customer)]})['requests'])
+   linked=owner(c,'requests',False,{}, {'customer_id':[str(customer)]})['requests']
+   assert len(linked)==1 and str(linked[0]['customer_id'])==str(customer)
   assert owner(c,'requests',False,{}, {'search':["%' OR TRUE --"]})['requests']==[]
   c.rollback()  # No dashboard-query fixture records retained.

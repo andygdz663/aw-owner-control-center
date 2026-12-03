@@ -17,6 +17,7 @@ def verify_artifact(product, envelope, device, *, now=None):
         return dict(id=p['license_id'], company=p['company'], issued=p['issued_at'], expires=p['expires_at'], days=(p['expires_at']-p['issued_at'])//86400, hash=hashlib.sha256(envelope.encode()).hexdigest())
     if product == 'copilot':
         p = verify_license(envelope, device, now=datetime.fromtimestamp(now, timezone.utc) if now is not None else None)
+        if not isinstance(p.get('customer'),str) or not 1<=len(p['customer'].strip())<=200: raise ValueError('customer')
         i, e = (int(datetime.fromisoformat(p[k]).timestamp()) for k in ('issuedUtc','expiresUtc'))
         return dict(id=p['licenseId'], company=p['customer'], issued=i, expires=e, days=(e-i)//86400, hash=hashlib.sha256(envelope.encode()).hexdigest())
     raise ValueError('Product verifier unavailable')
