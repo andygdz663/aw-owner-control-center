@@ -70,17 +70,28 @@ internal static class Receiver
     }
     private static string ReadSecret()
     {
-        if(Console.IsInputRedirected)throw new InvalidOperationException("INTERACTIVE_CONSOLE_REQUIRED");
-        Console.Write("Owner Center one-time pairing code: ");
-        var value=new StringBuilder();
-        while(true) {
-            var k=Console.ReadKey(true);
-            if(k.Key==ConsoleKey.Enter)break;
-            if(k.Key==ConsoleKey.Backspace) {if(value.Length>0)value.Length--;continue;}
-            if(!char.IsControl(k.KeyChar)&&value.Length<100)value.Append(k.KeyChar);
-        }
-        Console.WriteLine();
-        return value.ToString();
+        string? result=null;
+        Exception? problem=null;
+        var ui=new Thread(()=>{
+            try {
+                using var dialog=new System.Windows.Forms.Form {Text="AW Copilot V6.5 - Connect to Owner Center",Width=560,Height=230,StartPosition=System.Windows.Forms.FormStartPosition.CenterScreen,TopMost=true,FormBorderStyle=System.Windows.Forms.FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false};
+                var message=new System.Windows.Forms.Label {Text="Copy a fresh one-time pairing code from your Owner Center.\r\nPaste it below, then click Connect. The code is hidden.",Left=18,Top=16,Width=500,Height=45};
+                var code=new System.Windows.Forms.TextBox {Left=18,Top=75,Width=502,UseSystemPasswordChar=true,MaxLength=100};
+                var paste=new System.Windows.Forms.Button {Left=18,Top=119,Width=122,Height=32,Text="Paste code"};
+                var connect=new System.Windows.Forms.Button {Left=350,Top=119,Width=170,Height=32,Text="Connect",DialogResult=System.Windows.Forms.DialogResult.OK};
+                paste.Click+=(sender,e)=>{if(System.Windows.Forms.Clipboard.ContainsText())code.Text=System.Windows.Forms.Clipboard.GetText().Trim();};
+                dialog.Controls.AddRange(new System.Windows.Forms.Control[]{message,code,paste,connect});
+                dialog.AcceptButton=connect;
+                dialog.Shown+=(sender,e)=>code.Focus();
+                if(dialog.ShowDialog()==System.Windows.Forms.DialogResult.OK)result=code.Text.Trim();
+                code.Clear();
+            } catch(Exception e){problem=e;}
+        });
+        ui.SetApartmentState(ApartmentState.STA);
+        ui.Start();
+        ui.Join();
+        if(problem!=null||string.IsNullOrWhiteSpace(result))throw new InvalidOperationException("PAIRING_INPUT_CANCELLED");
+        return result;
     }
     private static async Task<JsonDocument> Send(string op,object body,string? token=null)
     {
