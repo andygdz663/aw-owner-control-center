@@ -64,11 +64,13 @@ def owner(c, op, post, b, params):
     if op == 'pair':
         import hashlib
         profile, code = text(b,'profile_hash',64), text(b,'device_code',64)
-        if not all(re.fullmatch('[a-f0-9]{64}',v) for v in (profile,code)): raise Problem(400,'INVALID_BINDING')
-        if b.get('product') != 'protected': raise Problem(409,'PRODUCT_NOT_CERTIFIED')
-        if q('SELECT 1 FROM aw_v1.devices WHERE product=%s AND device_code=%s AND profile_hash=%s',('protected',code,profile)).fetchone(): raise Problem(409,'PROFILE_ALREADY_REGISTERED')
+        product=b.get('product')
+        if product not in ('protected','copilot'): raise Problem(409,'PRODUCT_NOT_CERTIFIED')
+        binding_pattern='[a-f0-9]{64}' if product=='protected' else '[A-F0-9]{5}(?:-[A-F0-9]{5}){4}'
+        if not re.fullmatch('[a-f0-9]{64}',profile) or not re.fullmatch(binding_pattern,code): raise Problem(400,'INVALID_BINDING')
+        if q('SELECT 1 FROM aw_v1.devices WHERE product=%s AND device_code=%s AND profile_hash=%s',(product,code,profile)).fetchone(): raise Problem(409,'PROFILE_ALREADY_REGISTERED')
         token = secrets.token_urlsafe(24)
-        q("INSERT INTO aw_v1.pairs(hash,expires_at,label,profile_hash,device_code,product) VALUES(%s,now()+interval '10 minutes',%s,%s,%s,'protected')",(hashlib.sha256(token.encode()).hexdigest(),text(b,'label',100),profile,code))
+        q("INSERT INTO aw_v1.pairs(hash,expires_at,label,profile_hash,device_code,product) VALUES(%s,now()+interval '10 minutes',%s,%s,%s,%s)",(hashlib.sha256(token.encode()).hexdigest(),text(b,'label',100),profile,code,product))
         audit(c,'PAIR_PREPARED',profile)
         return {'pairing_code':token,'expires_in':600}
     if op == 'registration-status':
