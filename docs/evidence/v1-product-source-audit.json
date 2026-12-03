@@ -9,8 +9,19 @@
     "existing_import_behavior": "copies candidate before validation; no built-in rollback",
     "remote_activation_probe": "not implemented",
     "status": "BLOCKED",
-    "next_step": "Confirm original issuer durations and add an isolated receiver adapter plus actual application acceptance without changing original package",
-    "original_public_key_matches_pinned": true
+    "next_step": "Build isolated Copilot receiver with its own device code, atomic installation/rollback and actual application acceptance; keep preparation disabled until certified",
+    "original_public_key_matches_pinned": true,
+    "original_issuer_script_sha256": "77033f987cf7a2780307bc341375a459faf001ea428c4cc450d1222f20bd84c2",
+    "original_issuer_days_range": [
+      1,
+      3660
+    ],
+    "compatible_v1_durations": [
+      1,
+      7,
+      30
+    ],
+    "private_key_read_or_issuer_executed": false
   },
   "protected": {
     "status": "VERIFIED",

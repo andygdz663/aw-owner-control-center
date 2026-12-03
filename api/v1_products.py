@@ -6,7 +6,7 @@ from api.license_verify import verify_license
 
 PRODUCTS = {
  'protected': {'name':'Closer AW Protected Edition', 'version':'1.0.2 RC', 'product':'CloserAW.AgentToolkit', 'scheme':'ed25519', 'durations':[7,30], 'status':'staging', 'blocker':None},
- 'copilot': {'name':'AW Copilot Assist', 'version':'V6.5', 'product':'AW-COPILOT-ASSIST-V6.5', 'scheme':'ecdsa-p521', 'durations':[], 'status':'blocked', 'blocker':'Original issuer duration capability and Windows acceptance pending'},
+ 'copilot': {'name':'AW Copilot Assist', 'version':'V6.5', 'product':'AW-COPILOT-ASSIST-V6.5', 'scheme':'ecdsa-p521', 'durations':[], 'supported_durations':[1,7,30], 'status':'blocked', 'blocker':'Windows receiver, atomic installation and application acceptance pending'},
  'vehicle': {'name':'Closer AW Vehicle Bridge Popup', 'version':None, 'product':'CloserAW.VehicleBridge', 'scheme':'ed25519-separate', 'durations':[], 'status':'blocked', 'blocker':'Original pinned trust anchor not provisioned'},
  'crm': {'name':'VICIdial → JimsCRM Auto-Fill', 'version':'0.1.4', 'product':None, 'scheme':None, 'durations':[], 'status':'blocked', 'blocker':'Original 0.1.4 entitlement enforcement not established'},
 }
