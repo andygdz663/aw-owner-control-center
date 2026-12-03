@@ -82,6 +82,21 @@ def test_gateway_limit_boundary_without_affecting_live_buckets(config):
         assert db.execute('SELECT aw_v1.gateway_limit(%s,3) AS ok',(bucket,)).fetchone()['ok'] is False
         db.rollback()
 
+def test_configurable_alerts_deduplicate_and_acknowledgment_survives_recheck(c):
+    expiry=int(time.time())+2*86400;d,_,_,_=seed(c,expires=expiry)
+    c.execute("UPDATE aw_v1.devices SET active_expiry=%s,last_seen=now()-interval '150 seconds' WHERE id=%s",(expiry,d))
+    owner(c,'settings-save',True,{'timezone':'America/Tijuana','expiration_days':[7,3,1,0],'heartbeat_seconds':120},{})
+    owner(c,'evaluate-alerts',True,{},{});owner(c,'evaluate-alerts',True,{}, {})
+    rows=c.execute("SELECT * FROM aw_v1.notifications WHERE entity LIKE %s AND kind IN ('EXPIRATION','HEARTBEAT_LOSS')",(d+':%',)).fetchall()
+    assert len(rows)==2
+    warning=next(x for x in rows if x['kind']=='EXPIRATION')
+    assert warning['dedup_key'].endswith(':3')
+    owner(c,'acknowledge',True,{'id':warning['id']},{})
+    acknowledged=c.execute('SELECT acknowledged_at FROM aw_v1.notifications WHERE id=%s',(warning['id'],)).fetchone()['acknowledged_at']
+    owner(c,'evaluate-alerts',True,{}, {})
+    assert c.execute('SELECT acknowledged_at FROM aw_v1.notifications WHERE id=%s',(warning['id'],)).fetchone()['acknowledged_at']==acknowledged
+    assert c.execute("SELECT count(*) AS n FROM aw_v1.notifications WHERE entity LIKE %s AND kind='EXPIRATION'",(d+':%',)).fetchone()['n']==1
+
 def test_persistent_login_limit_exact_boundary_and_window_reset(c):
     bucket='synthetic-'+uuid.uuid4().hex;now=1700000000
     assert all(login_allowed(c,now,bucket=bucket) for _ in range(10))

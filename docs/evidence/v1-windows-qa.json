@@ -1,0 +1,16 @@
+{
+  "profile": "AW-License-QA",
+  "dpapi_roundtrip": true,
+  "wrong_entropy_rejected": true,
+  "live_enrollment": true,
+  "token_storage": "Windows DPAPI CurrentUser",
+  "signed_preflight_verified": true,
+  "original_license_hash_unchanged": true,
+  "pairing_file_removed": true,
+  "original_public_key_signature_verified": true,
+  "existing_artifact_import_verified": true,
+  "equal_expiry_queue_rejected": true,
+  "test_request_closed": "SUPERSEDED",
+  "fresh_issuance": false,
+  "new_license_activation": false
+}

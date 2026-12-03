@@ -39,7 +39,7 @@ def main():
         elif r['state']!='VERIFIED':raise SystemExit('Unexpected QA request state; owner review required')
         assert post('import',{'id':request_id,'envelope':raw})['state']=='VERIFIED'
         rejection=post('queue',{'id':request_id},409)
-        assert rejection['error']=='DOWNGRADE_REJECTED'
+        if rejection.get('error')!='DOWNGRADE_REJECTED':raise SystemExit('Renewal check stopped at '+str(rejection.get('error','UNKNOWN_ERROR')))
         closed=post('supersede',{'id':request_id,'reason':'QA complete: reused current artifact verifies original signature; equal expiration cannot renew access'})
         assert closed['installed_license_changed'] is False
         evidence={'profile':'AW-License-QA','dpapi_roundtrip':True,'wrong_entropy_rejected':True,'live_enrollment':True,'token_storage':'Windows DPAPI CurrentUser','signed_preflight_verified':True,'original_license_hash_unchanged':True,'pairing_file_removed':True,'original_public_key_signature_verified':True,'existing_artifact_import_verified':True,'equal_expiry_queue_rejected':True,'test_request_closed':'SUPERSEDED','fresh_issuance':False,'new_license_activation':False}

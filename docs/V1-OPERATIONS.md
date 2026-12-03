@@ -15,7 +15,7 @@ The local configuration contains NEW staging owner credentials and database pass
 ## Signing and renewal
 
 1. Verify the authorized QA computer, Windows profile and receiver registration independently. Desktop Commander display names alone are insufficient.
-2. Prepare exact-profile V1 pairing and securely store its new device token using the approved Windows DPAPI wrapper once that integration is certified.
+2. On the independently verified QA profile, run the V1 Windows receiver's `identity` and `self-test` operations. Prepare pairing for those exact profile/hardware hashes; feed its one-time code to `enroll` via stdin. Its new `enrollment.dpapi.json` contains a DPAPI ciphertext rather than a plaintext token. Do not copy enrollment state between profiles or computers. `receive` rechecks profile, hardware and pinned origin before decrypting.
 3. Send a signed-current-license preflight. If current access cannot be established, stop and inspect locally.
 4. Create and approve a signing request. The API returns product, company, exact hardware binding and supported duration.
 5. On the owner-controlled Termux installation use `$HOME/closer-aw-keys/closer_aw_license_manager.py`. Inspect the existing utility's command help locally; this repository does not guess its command syntax, load its private key or request its passphrase. Do not invoke key generation.
@@ -28,7 +28,7 @@ Suspending/revoking a V1 receiver blocks further gateway access and delivery. It
 
 ## Database migration and deployment
 
-The approved child is `br-weathered-tree-bfncr6h7`, project `odd-tooth-11945646`, database `aw_owner`. Migrations `011_owner_v1.sql` and `012_gateway_limits.sql` add only the new namespace and roles. Existing records are not backfilled into enforceable V1 entitlements. `tools/migrate_v1.py` applies 011 only and requires the pinned host in private configuration; 012 must also be applied before serving requests. These are one-time migrations, not idempotent initialization scripts.
+The approved child is `br-weathered-tree-bfncr6h7`, project `odd-tooth-11945646`, database `aw_owner`. Migrations `011_owner_v1.sql` and `012_gateway_limits.sql` add only the new namespace and roles. Existing records are not backfilled into enforceable V1 entitlements. `tools/migrate_v1.py` applies 011 only and requires the pinned host in private configuration; 012 must also be applied before serving requests. These are one-time migrations, not idempotent initialization scripts. Increment 013 replaces the V1 acknowledgment function to serialize with owner operations and reject canceled/expired requests. Apply it with `tools/apply_v1_increment.py 013`; a checksum ledger makes repeated application a no-op and rejects changed migration contents. No existing signed artifacts or original tables are deleted.
 
 `tools/provision_v1_roles.py` generates credentials only for the three new V1 roles on the child. Preview configuration uses restricted owner/device/pairing roles, never the migration role. The runtime checks role properties, database name, staging configuration and the database environment marker.
 
@@ -46,4 +46,12 @@ The separate `aw-owner-v1-device-gateway-staging` project serves an explicit dev
 
 ## Remaining owner inputs
 
-Supply `AW-Owner-Control-Center-Design.html`; reconnect the independently verified `AW-License-QA` registration; create/connect the separate AW Stripe business account and sandbox; establish product-specific source/trust and release approvals. No customer install, live billing or production promotion is authorized by this checkpoint.
+Supply `AW-Owner-Control-Center-Design.html`; complete owner-local fresh signing for the verified QA profile; create/connect the separate AW Stripe business account and sandbox; establish product-specific source/trust and release approvals. The QA profile is now online and V1 enrollment/preflight is verified; real renewal activation, automatic startup and cross-profile DPAPI rejection under a second Windows account remain unverified. No customer install, live billing or production promotion is authorized by this checkpoint.
+
+## Verified manual QA receiver
+
+V1 files were staged separately under the approved QA profile's `%LOCALAPPDATA%/AW-QA-Receiver-V1-011`. The pre-existing Python environment was reused. Original receiver files, application files and startup configuration were preserved. DPAPI roundtrip/wrong-entropy rejection, live enrollment and signed-current-license preflight passed; the one-time pairing file was removed. There is no new autostart entry. Use the pinned-origin V1 script for manual receive; do not substitute the historical 010P wrapper, which speaks the older protocol.
+
+An existing real signed QA license was imported into staging for signature acceptance and an equal-expiry queue rejection. Its test request was then superseded. This did not issue, queue or install a new license. Fresh issuance still belongs in the owner-controlled Termux environment.
+
+DPAPI uses the individual-user protection mode, no machine-wide flag, and non-interactive operation with origin/profile/hardware context. See Microsoft's [CryptProtectData](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) and [CryptUnprotectData](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata) references. This does not establish resistance to an administrator or compromise of the same logged-in Windows account.

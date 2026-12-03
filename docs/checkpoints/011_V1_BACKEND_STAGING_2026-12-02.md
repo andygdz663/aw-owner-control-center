@@ -1,5 +1,7 @@
 # 011 — V1 backend staging checkpoint
 
+Historical checkpoint. Continue from [012 — real QA and expiration](012_V1_REAL_QA_AND_EXPIRATION_2026-12-02.md), which records the reconnected QA profile, new receiver acceptance and updated deployments.
+
 Local date December 2, 2026 (America/Tijuana). Protocol: initialize/resume/audit completed; reversible isolated implementation authorized; implementation and test completed for the backend subset below; handoff blocked for remaining UI/product/business acceptance. **Commercial platform remains incomplete.**
 
 ## Source and environments

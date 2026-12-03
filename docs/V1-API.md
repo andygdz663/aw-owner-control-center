@@ -23,6 +23,7 @@ Prefix operations below with `v1-`. Lists use GET, writes POST. Paginated lists 
 | requests | Request/artifact/delivery history; RECEIVED and ACTIVATED remain separate |
 | approve | `{id}`; returns signing request metadata and existing Termux issuer location |
 | reject | `{id}`; only unsigned REQUESTED/APPROVED requests |
+| supersede | `{id,reason}`; closes an unactivated request and removes it from delivery; preserves artifact, audit and all accepted-delivery expiration records; installed offline access is unchanged |
 | import | `{id,envelope}`; owner approval required, pinned original signature verified, company/duration/device/product matched |
 | queue | `{id}`; verified unexpired artifact, active receiver and preflight within five minutes required; rejects shorter/equal renewal |
 | customers | Searchable, paginated customer records |
@@ -47,7 +48,11 @@ POST operations `v1-device-enroll`, `v1-device-preflight`, `v1-device-inbox`, `v
 4. Independently verify and durably stage the artifact, then receipt `{delivery_id,nonce,hash}`. Receipt changes only to RECEIVED.
 5. After atomic installation and an actual product check, activation requires `{delivery_id,nonce,hash,outcome:"ACTIVATED",active_envelope,application_observation:{license_loaded:true,product:"CloserAW.AgentToolkit",license_id}}`. Failed activation reports `outcome:"FAILED"`. A receipt must exist first. Wrong identity/nonce/hash and conflicting terminal outcomes are rejected. Trusted receiver acknowledgments are evidence, not independent application attestation; the real application probe remains a Windows acceptance gate.
 
-`tools/v1_receiver.py` stages and acknowledges receipt only. It never fabricates application confirmation. `tools/activate_protected_010p.py` supports an injected application-confirmation callback, durable backups and rollback; its default result describes installation on disk, not dashboard activation.
+`tools/v1_receiver.py` stages and acknowledges receipt only. It never fabricates application confirmation. `tools/v1_windows_receiver.py` derives the Windows token SID hash, pins the approved staging gateway, stores tokens using DPAPI CurrentUser with origin/profile/hardware context, and revalidates the binding before decrypting. `identity`, `self-test`, `enroll` and `receive` are manual operations; enrollment reads its one-time code from stdin. Enrollment refuses to overwrite an existing state file. No owner credentials or signing keys are accepted.
+
+`tools/activate_protected_010p.py` supports an injected application-confirmation callback, durable backups and rollback; its default result describes installation on disk, not dashboard activation.
+
+Pending signed requests expire with an audit event when a replacement request is created or `evaluate-alerts` runs. Reads expose a derived `effective_state` for expired artifacts without changing historical activation evidence. Requests canceled as SUPERSEDED reject stale receiver acknowledgments. Canceling a delivery never resets the expiration used for downgrade checks. No automatic notification scheduler or remote offline-license revocation is implied.
 
 ## Stripe boundary
 

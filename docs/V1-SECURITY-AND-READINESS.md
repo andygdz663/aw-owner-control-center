@@ -5,7 +5,7 @@ December 2, 2026 — America/Tijuana. Overall disposition: **NOT READY FOR PRODU
 ## Evidence
 
 - Baseline: 25 existing tests passed before implementation.
-- Final automated run: 60 tests passed, including pinned isolated PostgreSQL, actual HTTP authentication, synthetic crypto, transactional lifecycle, Stripe fixtures, local atomic rollback and device-only route tests. `evidence/v1-tests.xml` is the machine-readable result.
+- Final automated run: 73 tests passed, including pinned isolated PostgreSQL, actual HTTP authentication, synthetic crypto, transactional lifecycle, Stripe fixtures, local atomic rollback and device-only route tests. `evidence/v1-tests.xml` is the machine-readable result.
 - Deployed acceptance: 31 HTTP checks passed across the protected owner preview and separate device gateway; status-only evidence is in `evidence/v1-preview-smoke.json`.
 - Original table counts on the child remained devices=20, deliveries=9, bindings=4, administrative lifecycle licenses=2. No updates/deletes were issued against these original data tables. These checks establish counts, not a full content-hash comparison.
 - New owner/device/pairing roles passed identity/property checks and were denied deletion of original devices. Runtime rejects mismatched role and environment marker.
@@ -26,20 +26,22 @@ VERIFIED means the named behavior has the evidence above; it does not mean the e
 | Database content-hash preservation / restore rehearsal | NOT IMPLEMENTED | Counts only; rollback uses code disablement and retained additive data |
 | Password/TOTP login, MFA replay protection | VERIFIED | New staging identity; original authentication unchanged elsewhere |
 | HTTP-only cookies, CSRF, logout locking | VERIFIED | Cookie flags, guards and post-logout denial tested |
-| Session expiration | IMPLEMENTED BUT UNTESTED | Thirty-minute server expiry implemented; expiration boundary not separately exercised |
-| Login and device rate limiting | IMPLEMENTED BUT UNTESTED | Persistent SQL limits implemented; exhaustive burst/load acceptance not run |
+| Session expiration | VERIFIED | An expired session was rejected at the actual HTTP boundary; no clock changes or auth weakening |
+| Login and device rate limiting | VERIFIED | Persistent cutoff and login-window reset tested on isolated buckets; throughput/stress acceptance remains unverified |
 | Server authorization, parameterized SQL, restricted roles | VERIFIED | Functional positive/negative tests; no penetration-audit claim |
 | New device enrollment and exact-profile binding | VERIFIED | Synthetic local/HTTP/cloud; no silent hardware/profile reassignment |
-| Windows profile SID derivation and DPAPI integration for V1 | BLOCKED | Approved QA profile unavailable; V1 wrapper integration pending |
-| Heartbeat/preflight and online/offline/unknown API states | VERIFIED | Synthetic signed-current-license and no-license preflight |
+| Windows profile SID derivation and DPAPI integration for V1 | VERIFIED | Actual token SID, DPAPI roundtrip, wrong-context rejection, live pairing and decryption tested on approved QA account; second-account decryption test pending |
+| Heartbeat/preflight and online/offline/unknown API states | VERIFIED | Real QA signed-current-license preflight and synthetic no-license cases; receiver remains manual |
 | Device suspension/reactivation/revocation | VERIFIED | Gateway delivery/access enforcement only |
 | Instant revocation of installed offline licenses | NOT IMPLEMENTED | Original offline expiry policy remains |
 | Owner signing requests and approval/rejection | VERIFIED | Protected 7/30-day requests only |
 | Termux original-key fresh issuance | BLOCKED | No owner signing performed in this run |
-| Independent original-format verification | VERIFIED | Original pinned key retained; synthetic valid/invalid fixtures and format tests |
+| Independent original-format verification | VERIFIED | Actual QA artifact verified locally and by deployed import against original pinned key; no private key accessed |
 | Signed import, request matching and idempotent queueing | VERIFIED | Synthetic-key acceptance through actual isolated database |
 | Receipt separate from activation | VERIFIED | Fetch/receipt do not imply activation; nonce/hash/terminal outcome checks |
 | Real Windows application activation confirmation | BLOCKED | Actual application probe/QA acceptance unavailable |
+| Expired pending requests and supersession | VERIFIED | Audited expiration releases renewal slot; stale acknowledgments rejected; supersession preserves accepted-expiration limit |
+| Real existing-artifact nonextension protection | VERIFIED | Existing original-key QA license imported, equal-expiry queue rejected, request superseded; installed bytes unchanged |
 | Active-vs-queued API and nondecreasing access watermark | VERIFIED | Shorter/equal renewal rejected; longer renewal accepted |
 | Atomic file install, durable backup and rollback | VERIFIED | Local Windows filesystem with synthetic licenses and injected failures |
 | Actual application crash/restart recovery | BLOCKED | Original application's acceptance probe not integrated |
@@ -58,7 +60,7 @@ VERIFIED means the named behavior has the evidence above; it does not mean the e
 | Automatic paid-renewal signing request creation | NOT IMPLEMENTED | No account/catalog mapping; payment never grants access |
 | MRR, CLV, trial conversions and product performance | NOT IMPLEMENTED | API exposes unavailable values, no invented commercial metrics |
 | Notification deduplication and acknowledgment | VERIFIED | Signing/signature/downgrade alerts tested |
-| Configurable threshold evaluation | IMPLEMENTED BUT UNTESTED | Explicit evaluation API; no automated scheduler claimed |
+| Configurable threshold evaluation | VERIFIED | Configured heartbeat/expiration thresholds, deduplication and acknowledgment rechecks tested; scheduling remains manual |
 | Integrity telemetry and release certification | NOT IMPLEMENTED | Integrity unknown; release publication disabled |
 | Signed update distribution and release rollback orchestration | BLOCKED | Approved manifest trust and product packages required |
 | Audit events and paginated nonsecret report | VERIFIED | Explicit transition/security rejection records and authenticated read API |
@@ -78,7 +80,8 @@ Subsequent builds explicitly report target=staging; the new project aliases were
 ## Production approval checklist
 
 - [ ] Supply exact design HTML; implement and accept all three workspaces and navigation modules.
-- [ ] Confirm authorized device/profile identity and certify V1 DPAPI, startup and product acceptance probe.
+- [x] Confirm authorized device/profile identity and verify V1 DPAPI, enrollment and signed-current-license preflight.
+- [ ] Certify V1 startup, second-profile DPAPI rejection and actual application acceptance probe.
 - [ ] Demonstrate fresh owner-local issuance with original Termux key and real receipt/activation, without transferring private material.
 - [ ] Validate all four products in priority order; establish missing verifier/trust/issuer contracts.
 - [ ] Certify signed manifests, installer/update signatures, clean install, upgrade and real application rollback.
@@ -87,3 +90,9 @@ Subsequent builds explicitly report target=staging; the new project aliases were
 - [ ] Complete security/load/concurrency assessment, audit coverage, recovery drill, migration content comparison and monitoring.
 - [ ] Resolve/archive initialization deployment artifacts under owner-approved cleanup policy.
 - [ ] Obtain explicit owner approval for production promotion and separately for live billing/customer installations.
+
+## Continued QA evidence
+
+The previously unavailable approved QA profile reconnected. Identity was independently confirmed before staging a separate V1 receiver directory. Its existing Python environment was reused; original receivers, application, license and startup configuration were preserved. The real gateway accepted exact-profile enrollment and a current-license preflight with original-key verification. Token storage was DPAPI ciphertext only; the one-time pairing file was removed. Hash comparisons before and after the real artifact test confirmed the installed license was unchanged. No new artifact was queued or activated. See `evidence/v1-windows-qa.json`.
+
+Increment 013 was applied only to the pinned child and recorded with a checksum; an unchanged retry was a no-op. Owner and gateway were redeployed with explicit staging targets. Fresh signing, actual renewal activation, unified UI and separate AW Stripe onboarding remain required. The exact design file is still absent and the only connected Stripe account remains Easy finder, which was not changed.
