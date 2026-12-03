@@ -17,6 +17,7 @@ from api.runtime_guard import SQL, safe_runtime
 from api.v1_security import session_token, cookie, csrf, check_write
 from api.v1_service import owner, Problem
 from api.v1_gateway import gateway
+from api.v1_limits import login_allowed
 
 def digest(t): return hashlib.sha256(t.encode()).hexdigest()
 
@@ -80,8 +81,7 @@ class Handler(BaseHTTPRequestHandler):
                         try: mfa=decode_secret(os.environ.get('AW_OWNER_TOTP_SECRET',''))
                         except ValueError: raise Problem(503,'OWNER_AUTH_NOT_CONFIGURED')
                         if len(password)<24: raise Problem(503,'OWNER_AUTH_NOT_CONFIGURED')
-                        r=c.execute('INSERT INTO aw_v1.login_limits VALUES (%s,1,%s) ON CONFLICT(bucket) DO UPDATE SET attempts=CASE WHEN login_limits.expiry<=%s THEN 1 ELSE login_limits.attempts+1 END,expiry=CASE WHEN login_limits.expiry<=%s THEN EXCLUDED.expiry ELSE login_limits.expiry END RETURNING attempts',('owner',now+60,now,now)).fetchone()
-                        if r['attempts']>10: raise Problem(429,'RETRY_LATER')
+                        if not login_allowed(c,now): raise Problem(429,'RETRY_LATER')
                         supplied=b.get('password');otp=b.get('otp')
                         step=matching_step(mfa,otp if isinstance(otp,str) else '',now)
                         if not isinstance(supplied,str) or len(supplied)>256 or not hmac.compare_digest(supplied.encode(),password.encode()) or step is None: raise Problem(401,'INVALID_AUTHENTICATION')

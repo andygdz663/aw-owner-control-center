@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from api.v1_products import PRODUCTS, verify_artifact, renewal_allowed
+from api.v1_expiration import expire_pending
 
 class Problem(Exception):
     def __init__(self, status, code):
@@ -78,7 +79,7 @@ def owner(c, op, post, b, params):
         audit(c,'DEVICE_'+target.upper(),b['id'])
         return {'ok':True,'offline_enforcement':False}
     if op == 'requests':
-        return {'requests':q('SELECT r.*,a.license_id,a.expires,l.id AS delivery_id,l.received_at,l.activated_at,l.result FROM aw_v1.requests r LEFT JOIN aw_v1.artifacts a ON a.request_id=r.id LEFT JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE r.company ILIKE %s ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET %s',('%'+search+'%',offset)).fetchall(),'offset':offset,'limit':50}
+        return {'requests':q("SELECT r.*,a.license_id,a.expires,l.id AS delivery_id,l.received_at,l.activated_at,l.result,CASE WHEN a.expires<=extract(epoch from now()) AND r.state IN ('SIGNED','VERIFIED','QUEUED','RECEIVED','ACTIVATED') THEN 'EXPIRED' ELSE r.state END AS effective_state FROM aw_v1.requests r LEFT JOIN aw_v1.artifacts a ON a.request_id=r.id LEFT JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE r.company ILIKE %s ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET %s",('%'+search+'%',offset)).fetchall(),'offset':offset,'limit':50}
     if op == 'request':
         key, device = uid(b.get('idempotency_key')), uid(b.get('device_id'))
         company, product, days = text(b,'company',200), b.get('product'), b.get('days')
@@ -91,13 +92,14 @@ def owner(c, op, post, b, params):
         if previous:
             if (str(previous['device_id']),previous['product'],previous['days'],previous['company'],str(previous['customer_id']) if previous['customer_id'] else None)!=(device,product,days,company,customer): raise Problem(409,'IDEMPOTENCY_CONFLICT')
             return {'id':previous['id'],'state':previous['state'],'unchanged':True}
+        expire_pending(c,device,time.time())
         if q("SELECT 1 FROM aw_v1.requests WHERE device_id=%s AND state IN ('REQUESTED','APPROVED','SIGNED','VERIFIED','QUEUED','RECEIVED')",(device,)).fetchone(): raise Problem(409,'REQUEST_ALREADY_PENDING')
         i=str(uuid4())
         q("INSERT INTO aw_v1.requests(id,device_id,customer_id,product,company,days,state,idempotency_key) VALUES(%s,%s,%s,%s,%s,%s,'REQUESTED',%s)",(i,device,customer,product,company,days,key))
         audit(c,'REQUESTED',i)
         alert(c,'PENDING_SIGNING',i,'License request awaits owner approval and local signing')
         return {'id':i,'state':'REQUESTED'}
-    if op in ('approve','reject','import','queue'):
+    if op in ('approve','reject','import','queue','supersede'):
         i=uid(b.get('id'))
         # Lock device before request for consistent ordering with receiver preflight.
         locator=q('SELECT device_id FROM aw_v1.requests WHERE id=%s',(i,)).fetchone()
@@ -105,6 +107,12 @@ def owner(c, op, post, b, params):
         d=q('SELECT * FROM aw_v1.devices WHERE id=%s FOR UPDATE',(locator['device_id'],)).fetchone()
         r=q('SELECT * FROM aw_v1.requests WHERE id=%s FOR UPDATE',(i,)).fetchone()
         if not d or d['status']!='active': raise Problem(409,'DEVICE_UNAVAILABLE')
+        if op=='supersede':
+            reason=text(b,'reason',300)
+            if r['state']=='SUPERSEDED':return {'id':i,'state':'SUPERSEDED','unchanged':True,'offline_enforcement':False}
+            if r['state'] not in ('REQUESTED','APPROVED','SIGNED','VERIFIED','QUEUED','RECEIVED'):raise Problem(409,'INVALID_TRANSITION')
+            q("UPDATE aw_v1.requests SET state='SUPERSEDED',version=version+1 WHERE id=%s",(i,));audit(c,'SUPERSEDED',i,{'reason':reason})
+            return {'id':i,'state':'SUPERSEDED','offline_enforcement':False,'installed_license_changed':False}
         if op=='approve':
             if r['state'] not in ('REQUESTED','APPROVED'): raise Problem(409,'INVALID_TRANSITION')
             if r['state']=='REQUESTED':
@@ -137,7 +145,7 @@ def owner(c, op, post, b, params):
         try: verify_artifact(r['product'],a['envelope'],d['device_code'])
         except ValueError: raise Problem(409,'ARTIFACT_NO_LONGER_VALID')
         if not d['preflight_at'] or (datetime.now(timezone.utc)-d['preflight_at']).total_seconds()>300: raise Problem(409,'CURRENT_RECEIVER_PREFLIGHT_REQUIRED')
-        high=q('SELECT max(a.expires) AS expires FROM aw_v1.artifacts a JOIN aw_v1.requests r ON r.id=a.request_id WHERE r.device_id=%s AND r.id<>%s AND r.state IN (\'QUEUED\',\'RECEIVED\',\'ACTIVATED\')',(d['id'],i)).fetchone()['expires'] or 0
+        high=q('SELECT max(a.expires) AS expires FROM aw_v1.artifacts a JOIN aw_v1.requests r ON r.id=a.request_id JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE r.device_id=%s AND r.id<>%s',(d['id'],i)).fetchone()['expires'] or 0
         if not renewal_allowed(max(high,d['active_expiry'] or 0),a['expires']):
             audit(c,'DOWNGRADE_REJECTED',i);alert(c,'DOWNGRADE_REJECTED',i,'Renewal would shorten or fail to extend existing access')
             raise Problem(409,'DOWNGRADE_REJECTED')
@@ -182,8 +190,10 @@ def owner(c, op, post, b, params):
         return {'environment':'staging','counts':counts,'business_metrics':None,'stripe_connected':False}
     if op=='evaluate-alerts':
         settings=q('SELECT * FROM aw_v1.settings WHERE id=1').fetchone();now=time.time()
-        for d in q('SELECT id,last_seen,active_expiry,status FROM aw_v1.devices').fetchall():
+        for entry in q('SELECT id FROM aw_v1.devices ORDER BY id').fetchall():
+            d=q('SELECT id,last_seen,active_expiry,status FROM aw_v1.devices WHERE id=%s FOR UPDATE',(entry['id'],)).fetchone()
             if d['status']!='active': continue
+            expire_pending(c,d['id'],now)
             if d['last_seen'] and now-d['last_seen'].timestamp()>settings['heartbeat_seconds']:
                 alert(c,'HEARTBEAT_LOSS',str(d['id'])+':'+str(int(d['last_seen'].timestamp())),'Receiver heartbeat lost')
             if d['active_expiry']:
