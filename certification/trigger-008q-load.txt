@@ -1,5 +1,1 @@
-008Q isolated 600-second load gate
-Only feat/008k-isolated-preview
-Disposable Vercel aw-owner-008q-disposable-certification
-Requires environment aw-008q-isolated
-Synthetic devices only; no production
+2026-12-03: approved 600-second authenticated load on exact READY advisory-lock deployment dpl_C4xpq1tio4mip5h5nMdHL29ucw8U after successful race run 47171166934.
