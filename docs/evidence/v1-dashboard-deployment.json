@@ -1,6 +1,6 @@
 {
-  "runtime_commit": "fdb5dab52e43025794165a39606c98df4c45cb6a",
-  "deployment_id": "dpl_7m3kbANcTwf8fErzTLC4hCmEMZbp",
+  "runtime_commit": "cb53f68c3b87ca3fdcd852410137762ea92f971d",
+  "deployment_id": "dpl_3UnGqa8oJhTPZLg5UbR7UAyMF2WM",
   "target": "staging",
   "origin": "https://aw-owner-control-center-v1-staging.vercel.app",
   "checks": {
@@ -10,7 +10,7 @@
     },
     "owner.js": {
       "http": 200,
-      "source_sha256": "61df200feb68950c4b7cee5298ed186e3f35c0a33ddb0c9d0417b519d3b685d7"
+      "source_sha256": "c56599abeb7f6d0d50c3af1d0faf5c2edee0d2d2d5e7ab2714d3bafc24be45b3"
     },
     "owner-utils.js": {
       "http": 200,
@@ -18,7 +18,7 @@
     },
     "owner.css": {
       "http": 200,
-      "source_sha256": "88623b0268044a526c0888a3e28c4c407038c2500a77f0dde72c0b4d138cffd3"
+      "source_sha256": "99a106e704e4e70cf4cb522d323754c2be0a340555a96559d25664fb2a55ea85"
     },
     "icon.svg": {
       "http": 200,

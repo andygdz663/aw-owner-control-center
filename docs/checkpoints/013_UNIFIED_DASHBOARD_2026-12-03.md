@@ -21,8 +21,8 @@ The owner explicitly approved implementing the dashboard from the supplied image
 - Local synthetic browser harness: all twelve modules, desktop dark and light views, customer edit/save, signing approval metadata download, invalid JSON error, settings save, notification acknowledgment, separate blocked Copilot controls, mobile cards/countdown and accessible drawer. No browser console errors observed.
 - 390px viewport: no horizontal overflow. Desktop, business and mobile screenshots are explicitly labelled synthetic fixture evidence.
 - Source scan: no known staging secrets/private keys and no active frontend bearer/browser credential storage.
-- Runtime source: `fdb5dab52e43025794165a39606c98df4c45cb6a`; feature branch `feat/aw-owner-control-center-v1`.
-- Requested deployment: `dpl_7m3kbANcTwf8fErzTLC4hCmEMZbp`, explicit target staging. READY was verified; the staging alias points to this deployment. Seven deployed asset hashes match reviewed source; five unauthenticated owner API reads return 401 with no-store. Evidence: `../evidence/v1-dashboard-deployment.json`.
+- Runtime source: `cb53f68c3b87ca3fdcd852410137762ea92f971d`; feature branch `feat/aw-owner-control-center-v1`.
+- Requested deployment: `dpl_3UnGqa8oJhTPZLg5UbR7UAyMF2WM`, explicit target staging. READY was verified; the staging alias points to this deployment. Seven deployed asset hashes match reviewed source; five unauthenticated owner API reads return 401 with no-store. Evidence: `../evidence/v1-dashboard-deployment.json`.
 
 ## Authenticated preview acceptance
 The saved local QA password/TOTP no longer matches the deployed owner configuration. Current credentials were not read, reset or overwritten, and protections were not weakened. An existing authenticated owner browser session subsequently became available. All twelve deployed modules and four product pages loaded. A clearly synthetic customer was created, searched, edited to closed, persisted and exported; the downloaded CSV was verified. Customer-specific empty history and settings save with unchanged values passed. The mobile real QA device search returned one card, showing active expiration separately from no queued artifact. The 390px mobile document did not overflow and drawer navigation passed.
@@ -39,3 +39,6 @@ Separate AW Stripe sandbox is unconnected. Live billing, subscriptions/refunds/d
 No new database migration was required. Existing additive migrations 011–013 and the verified isolated child remain. Existing original data counts passed; no production records or original app packages were changed. Deployment/rollback, API documentation, environment template and owner manual remain in this repository.
 
 Resume with owner review/approval and original-key local signing of the prepared Protected QA request, then complete real receipt and application activation. Complete the original-key Protected renewal before enabling the next product's delivery capability. Production promotion, live billing and customer installation still require separate approval.
+
+Final UI polish: short desktop sidebar scroll/collapse/expand and collapsed link labels were verified in the local fixture; final cloud identity and targeted acceptance are recorded in deployment/browser evidence. Pairing UI expiration now clears only its own displayed code; the full visual timer was not waited out.
+Final authenticated cloud recheck confirmed sidebar collapse and expansion after the short-window fix, with owner settings preserved.

@@ -18,7 +18,9 @@
     "mobile_drawer_inert_when_closed": true,
     "mobile_drawer_open_and_route": true,
     "mobile_document_no_horizontal_overflow": true,
-    "console_errors": 0
+    "console_errors": 0,
+    "short_desktop_sidebar_scroll_and_collapse_expand": true,
+    "collapsed_navigation_accessible_names": true
   },
   "screenshots": [
     "v1-dashboard-desktop-fixture.jpg",
@@ -31,7 +33,8 @@
   "limitations": [
     "Fresh password/TOTP login was not repeated after credential rotation; existing valid owner session and unauthorized rejection were exercised",
     "Real original-key extending renewal, receipt and application activation still require owner-local signing and QA acceptance",
-    "Physical Android installation and push notifications are unverified"
+    "Physical Android installation and push notifications are unverified",
+    "Pairing dialog expiration guard was reviewed; its full ten-minute visual timer was not waited out. Server-side pairing expiry remains authoritative."
   ],
   "deployed": {
     "origin": "https://aw-owner-control-center-v1-staging.vercel.app",
@@ -54,6 +57,9 @@
     "observed_console_errors": 0,
     "final_copilot_1_7_30_days_displayed": true,
     "final_copilot_request_preparation_disabled": true,
-    "runtime_commit": "fdb5dab52e43025794165a39606c98df4c45cb6a"
+    "runtime_commit": "cb53f68c3b87ca3fdcd852410137762ea92f971d",
+    "core_acceptance_runtime_commit": "fdb5dab52e43025794165a39606c98df4c45cb6a",
+    "short_desktop_collapse_expand_verified": true,
+    "collapsed_link_names_preserved": true
   }
 }
