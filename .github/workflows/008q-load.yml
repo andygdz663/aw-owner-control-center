@@ -20,6 +20,7 @@ jobs:
       AW_008Q_OWNER_PASSWORD: ${{ secrets.AW_008Q_OWNER_PASSWORD }}
       AW_008Q_OWNER_TOTP_SECRET: ${{ secrets.AW_008Q_OWNER_TOTP_SECRET }}
       AW_008Q_LOAD_SECONDS: "600"
+      AW_008Q_TARGET_HOST: "aw-owner-008q-disposable-certification-l4709xr19.vercel.app"
     steps:
       - uses: actions/checkout@v4
         with:
