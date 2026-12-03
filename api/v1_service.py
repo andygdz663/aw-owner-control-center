@@ -50,7 +50,7 @@ def owner(c, op, post, b, params):
     if op == 'products': return {'products':PRODUCTS}
     if op == 'devices':
         match='%'+search+'%'
-        rows=q('SELECT id,label,profile_hash,device_code,product,status,last_seen,preflight_at,active_envelope,active_expiry,platform,app_version FROM aw_v1.devices WHERE label ILIKE %s OR id::text ILIKE %s OR device_code ILIKE %s OR profile_hash ILIKE %s OR product ILIKE %s ORDER BY id LIMIT 50 OFFSET %s',(match,match,match,match,match,offset)).fetchall()
+        rows=q("SELECT id,label,profile_hash,device_code,product,status,last_seen,preflight_at,active_envelope,active_expiry,platform,app_version FROM aw_v1.devices WHERE label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') AND (label ILIKE %s OR id::text ILIKE %s OR device_code ILIKE %s OR profile_hash ILIKE %s OR product ILIKE %s) ORDER BY id LIMIT 50 OFFSET %s",(match,match,match,match,match,offset)).fetchall()
         heartbeat=q('SELECT heartbeat_seconds FROM aw_v1.settings WHERE id=1').fetchone()['heartbeat_seconds']
         for d in rows:
             raw=d.pop('active_envelope');d['active_license_id']=None
@@ -86,7 +86,7 @@ def owner(c, op, post, b, params):
         match='%'+search+'%'
         customer=params.get('customer_id',[''])[0]
         if customer:customer=uid(customer)
-        return {'requests':q("SELECT r.*,d.label AS device_label,a.license_id,a.expires,l.id AS delivery_id,l.received_at,l.activated_at,l.result,CASE WHEN a.expires<=extract(epoch from now()) AND r.state IN ('SIGNED','VERIFIED','QUEUED','RECEIVED','ACTIVATED') THEN 'EXPIRED' ELSE r.state END AS effective_state FROM aw_v1.requests r JOIN aw_v1.devices d ON d.id=r.device_id LEFT JOIN aw_v1.artifacts a ON a.request_id=r.id LEFT JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE (r.company ILIKE %s OR r.id::text ILIKE %s OR r.device_id::text ILIKE %s OR a.license_id ILIKE %s OR r.product ILIKE %s) AND (%s='' OR r.customer_id::text=%s) ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET %s",(match,match,match,match,match,customer,customer,offset)).fetchall(),'offset':offset,'limit':50}
+        return {'requests':q("SELECT r.*,d.label AS device_label,a.license_id,a.expires,l.id AS delivery_id,l.received_at,l.activated_at,l.result,CASE WHEN a.expires<=extract(epoch from now()) AND r.state IN ('SIGNED','VERIFIED','QUEUED','RECEIVED','ACTIVATED') THEN 'EXPIRED' ELSE r.state END AS effective_state FROM aw_v1.requests r JOIN aw_v1.devices d ON d.id=r.device_id LEFT JOIN aw_v1.artifacts a ON a.request_id=r.id LEFT JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE d.label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') AND (r.company ILIKE %s OR r.id::text ILIKE %s OR r.device_id::text ILIKE %s OR a.license_id ILIKE %s OR r.product ILIKE %s) AND (%s='' OR r.customer_id::text=%s) ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET %s",(match,match,match,match,match,customer,customer,offset)).fetchall(),'offset':offset,'limit':50}
     if op == 'request':
         key, device = uid(b.get('idempotency_key')), uid(b.get('device_id'))
         company, product, days = text(b,'company',200), b.get('product'), b.get('days')
@@ -161,7 +161,7 @@ def owner(c, op, post, b, params):
         q("UPDATE aw_v1.requests SET state='QUEUED',version=version+1 WHERE id=%s",(i,));audit(c,'QUEUED',i)
         return {'id':delivery,'state':'QUEUED','activation_confirmed':False}
     if op=='customers':
-        return {'customers':q('SELECT * FROM aw_v1.customers WHERE company ILIKE %s ORDER BY company,id LIMIT 50 OFFSET %s',('%'+search+'%',offset)).fetchall(),'offset':offset,'limit':50}
+        return {'customers':q("SELECT * FROM aw_v1.customers WHERE company NOT IN ('Synthetic HTTP','Synthetic dashboard acceptance 2026-12-03') AND company ILIKE %s ORDER BY company,id LIMIT 50 OFFSET %s",('%'+search+'%',offset)).fetchall(),'offset':offset,'limit':50}
     if op=='customer-save':
         i=uid(b['id']) if b.get('id') else str(uuid4())
         status=b.get('status','active')
@@ -171,7 +171,7 @@ def owner(c, op, post, b, params):
     if op in ('audit','export-audit'):
         return {'events':q('SELECT * FROM aw_v1.audit WHERE action ILIKE %s ORDER BY id DESC LIMIT 50 OFFSET %s',('%'+search+'%',offset)).fetchall(),'offset':offset,'limit':50}
     if op=='notifications':
-        return {'notifications':q('SELECT * FROM aw_v1.notifications ORDER BY id DESC LIMIT 50 OFFSET %s',(offset,)).fetchall()}
+        return {'notifications':q("SELECT n.* FROM aw_v1.notifications n WHERE NOT EXISTS (SELECT 1 FROM aw_v1.devices d WHERE d.label IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') AND split_part(n.entity,':',1)=d.id::text) AND NOT EXISTS (SELECT 1 FROM aw_v1.requests r JOIN aw_v1.devices d ON d.id=r.device_id WHERE d.label IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') AND n.entity=r.id::text) AND NOT EXISTS (SELECT 1 FROM aw_v1.payments p WHERE (p.account='acct_AwSynthetic' OR p.customer_id='cus_synthetic') AND n.entity=p.invoice_id) ORDER BY n.id DESC LIMIT 50 OFFSET %s",(offset,)).fetchall()}
     if op=='acknowledge':
         if type(b.get('id')) is not int: raise Problem(400,'INVALID_ID')
         if not q('UPDATE aw_v1.notifications SET acknowledged_at=coalesce(acknowledged_at,now()) WHERE id=%s RETURNING id',(b['id'],)).fetchone(): raise Problem(404,'NOTIFICATION_NOT_FOUND')
@@ -190,14 +190,18 @@ def owner(c, op, post, b, params):
         from api.v1_stripe import settings
         try: account,_,_=settings()
         except Problem: return {'connected':False,'environment':'sandbox','reason':'Separate AW Stripe account has not been connected','payments':[],'mrr':None,'clv':None}
-        return {'connected':True,'environment':'sandbox','payments':q('SELECT * FROM aw_v1.payments WHERE account=%s ORDER BY reconciled_at DESC LIMIT 50 OFFSET %s',(account,offset)).fetchall(),'mrr':None,'clv':None}
+        return {'connected':True,'environment':'sandbox','payments':q("SELECT * FROM aw_v1.payments WHERE account=%s AND account<>'acct_AwSynthetic' AND customer_id<>'cus_synthetic' ORDER BY reconciled_at DESC LIMIT 50 OFFSET %s",(account,offset)).fetchall(),'mrr':None,'clv':None}
     if op=='releases': return {'releases':q('SELECT * FROM aw_v1.releases ORDER BY created_at DESC LIMIT 50 OFFSET %s',(offset,)).fetchall(),'publication_enabled':False,'reason':'Signed release certification required'}
     if op=='overview':
-        counts={k:q('SELECT count(*) AS n FROM aw_v1.'+k).fetchone()['n'] for k in ('devices','requests','customers')}
+        counts={
+            'devices':q("SELECT count(*) AS n FROM aw_v1.devices WHERE label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance')").fetchone()['n'],
+            'requests':q("SELECT count(*) AS n FROM aw_v1.requests r JOIN aw_v1.devices d ON d.id=r.device_id WHERE d.label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance')").fetchone()['n'],
+            'customers':q("SELECT count(*) AS n FROM aw_v1.customers WHERE company NOT IN ('Synthetic HTTP','Synthetic dashboard acceptance 2026-12-03')").fetchone()['n']
+        }
         return {'environment':'staging','counts':counts,'business_metrics':None,'stripe_connected':False}
     if op=='evaluate-alerts':
         settings=q('SELECT * FROM aw_v1.settings WHERE id=1').fetchone();now=time.time()
-        for entry in q('SELECT id FROM aw_v1.devices ORDER BY id').fetchall():
+        for entry in q("SELECT id FROM aw_v1.devices WHERE label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') ORDER BY id").fetchall():
             d=q('SELECT id,last_seen,active_expiry,status FROM aw_v1.devices WHERE id=%s FOR UPDATE',(entry['id'],)).fetchone()
             if d['status']!='active': continue
             expire_pending(c,d['id'],now)
