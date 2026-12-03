@@ -1,0 +1,4 @@
+-- Staging-only enrollment schema. Keep license requests disabled until receiver acceptance.
+ALTER TABLE aw_v1.devices DROP CONSTRAINT devices_product_check, DROP CONSTRAINT devices_device_code_check, ADD CONSTRAINT devices_product_check CHECK (product IN ('protected','copilot')), ADD CONSTRAINT devices_device_code_check CHECK ((product='protected' AND device_code ~ '^[a-f0-9]{64}$') OR (product='copilot' AND device_code ~ '^[A-F0-9]{5}(-[A-F0-9]{5}){4}$'));
+ALTER TABLE aw_v1.pairs DROP CONSTRAINT pairs_product_check, DROP CONSTRAINT pairs_device_code_check, ADD CONSTRAINT pairs_product_check CHECK (product IN ('protected','copilot')), ADD CONSTRAINT pairs_device_code_check CHECK ((product='protected' AND device_code ~ '^[a-f0-9]{64}$') OR (product='copilot' AND device_code ~ '^[A-F0-9]{5}(-[A-F0-9]{5}){4}$'));
+-- Requests remain protected-only in this checkpoint. No change to entitlement enforcement.
