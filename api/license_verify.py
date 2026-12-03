@@ -1,6 +1,5 @@
 import base64,json,re
 from datetime import datetime,timezone
-from pathlib import Path
 from cryptography.hazmat.primitives.serialization import load_der_public_key
 from cryptography.hazmat.primitives.asymmetric import ec,utils
 from cryptography.hazmat.primitives import hashes
@@ -14,7 +13,7 @@ def verify_license(envelope,device,now=None,public_key=None):
         e=json.loads(envelope,object_pairs_hook=unique_pairs)
         if not isinstance(e,dict) or set(e)!={'payload','signature'}: raise ValueError('envelope')
         p=base64.b64decode(e['payload'],validate=True); s=base64.b64decode(e['signature'],validate=True)
-        key=public_key or load_der_public_key(Path(__file__).with_name('v65-public.der').read_bytes())
+        key=public_key or load_der_public_key(base64.b64decode('MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAIR9UEwIi/MBKyj5OX0cG6Qx31X0o5jkKn1VAqu49S4vTkB/WIVY5XcmuyJz3auR8t6WcmEngjQiD0NSS7RIFz58ACoof1+8Fw8Cv0S3eZCarnZ0u5LuTOsX1PXzvYxmUJSGx+ALaQX5wOt1Ps9XiFfEK7zZPfTa3IzJe4ORXTyftJrE=',validate=True))
         if len(s)!=132: raise ValueError('signature length')
         key.verify(utils.encode_dss_signature(int.from_bytes(s[:66],'big'),int.from_bytes(s[66:],'big')),p,ec.ECDSA(hashes.SHA512()))
         d=json.loads(p,object_pairs_hook=unique_pairs); issued=datetime.fromisoformat(d['issuedUtc']); expires=datetime.fromisoformat(d['expiresUtc'])
