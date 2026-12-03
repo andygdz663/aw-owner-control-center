@@ -48,7 +48,7 @@ VERIFIED means the named behavior has the evidence above; it does not mean the e
 | Receiver receipt transport | VERIFIED | Durable staging test and no implicit activation |
 | Automated Windows startup/install distribution | NOT IMPLEMENTED | Existing originals preserved; no customer/work installation |
 | Four-product capability registry and priority order | VERIFIED | Unsupported capabilities explicitly blocked |
-| Copilot complete issuer/receiver lifecycle | BLOCKED | Original duration capability and real Windows acceptance pending |
+| Copilot complete issuer/receiver lifecycle | BLOCKED | Original issuer durations and public key confirmed; safe receiver and actual Windows application acceptance pending |
 | Vehicle Bridge complete licensing | BLOCKED | Existing trust anchor not provisioned |
 | Original CRM 0.1.4 entitlement enforcement | BLOCKED | No verifier contract established; no substituted product format |
 | Customer create/update/search/pagination APIs | VERIFIED | Synthetic database/HTTP acceptance |

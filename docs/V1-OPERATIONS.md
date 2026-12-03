@@ -34,7 +34,7 @@ The approved child is `br-weathered-tree-bfncr6h7`, project `odd-tooth-11945646`
 
 Deploy only tracked/explicitly reviewed source files to the dedicated Vercel project with preview environment variables. Exclude `.env*` except the empty template, virtual environments, test outputs containing secrets and local credentials. Set the exact owner Origin to the new approved preview alias; keep Vercel owner-page protection enabled.
 
-The separate `aw-owner-v1-device-gateway-staging` project serves an explicit device-only source projection from `tools/gateway_source_manifest.py`. It has no owner credential or owner database URL; only restricted pairing/device roles are configured. Its handler rejects owner operations before dispatch. It uses the same V1 database and protocol and does not require Vercel SSO. Cloud synthetic enrollment, preflight, inbox and revocation are verified. Do not give receivers owner SSO credentials or temporary preview access links. Physical Windows/DPAPI acceptance remains pending.
+The separate `aw-owner-v1-device-gateway-staging` project serves an explicit device-only source projection from `tools/gateway_source_manifest.py`. It has no owner credential or owner database URL; only restricted pairing/device roles are configured. Its handler rejects owner operations before dispatch. It uses the same V1 database and protocol and does not require Vercel SSO. Cloud synthetic enrollment, preflight, inbox and revocation are verified. Do not give receivers owner SSO credentials or temporary preview access links. Actual approved-profile Windows/DPAPI enrollment and preflight are verified; second-account DPAPI rejection, startup and fresh application activation remain pending.
 
 ## Rollback
 
