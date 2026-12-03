@@ -35,6 +35,7 @@ def allowed_origin(headers):
         return False
 
 def check_write(headers, token, *, login=False):
+    supplied=headers.get('X-CSRF-Token','')
     return (allowed_origin(headers) and
             headers.get('Content-Type', '').split(';')[0].strip() == 'application/json' and
-            (login or bool(token) and hmac.compare_digest(headers.get('X-CSRF-Token', ''), csrf(token))))
+            (login or bool(token) and bool(re.fullmatch('[a-f0-9]{64}',supplied)) and hmac.compare_digest(supplied, csrf(token))))

@@ -28,7 +28,7 @@ def test_csrf_and_origin(monkeypatch):
     monkeypatch.setenv('AW_OWNER_ORIGIN','https://owner.example.com');t='a'*43
     h={'Origin':'https://owner.example.com','Content-Type':'application/json','X-CSRF-Token':csrf(t)}
     assert check_write(h,t)
-    for key,value in [('Origin','https://evil.example'),('X-CSRF-Token','wrong'),('Content-Type','text/plain'),('Sec-Fetch-Site','cross-site')]:
+    for key,value in [('Origin','https://evil.example'),('X-CSRF-Token','wrong'),('X-CSRF-Token','é'),('Content-Type','text/plain'),('Sec-Fetch-Site','cross-site')]:
         assert not check_write({**h,key:value},t)
     assert not check_write(h,'')
 
@@ -80,3 +80,11 @@ def test_first_install_failed_confirmation_removes_candidate(signed,tmp_path):
 def test_browser_has_no_bearer_storage():
     html=Path('public/index.html').read_text(encoding='utf-8')+Path('public/owner.js').read_text(encoding='utf-8')
     assert 'sessionStorage' not in html and 'localStorage' not in html and 'Bearer ' not in html
+
+@pytest.mark.parametrize('product',[[],{},None,1])
+def test_malformed_product_returns_validation_error(product):
+    from api.v1_service import owner,Problem
+    from unittest.mock import Mock
+    with pytest.raises(Problem) as e:
+        owner(Mock(),'request',True,{'device_id':str(uuid.uuid4()),'idempotency_key':str(uuid.uuid4()),'company':'Synthetic','days':7,'product':product},{})
+    assert e.value.status==400

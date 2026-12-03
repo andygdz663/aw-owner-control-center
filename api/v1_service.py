@@ -82,7 +82,7 @@ def owner(c, op, post, b, params):
     if op == 'request':
         key, device = uid(b.get('idempotency_key')), uid(b.get('device_id'))
         company, product, days = text(b,'company',200), b.get('product'), b.get('days')
-        if product not in PRODUCTS or type(days) is not int or days not in PRODUCTS[product]['durations']: raise Problem(400,'UNSUPPORTED_PRODUCT_OR_DURATION')
+        if not isinstance(product,str) or product not in PRODUCTS or type(days) is not int or days not in PRODUCTS[product]['durations']: raise Problem(400,'UNSUPPORTED_PRODUCT_OR_DURATION')
         customer = uid(b['customer_id']) if b.get('customer_id') else None
         # Serialize retries and competing requests for a registration.
         d = q('SELECT * FROM aw_v1.devices WHERE id=%s FOR UPDATE',(device,)).fetchone()

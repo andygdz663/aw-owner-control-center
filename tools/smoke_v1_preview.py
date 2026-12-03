@@ -29,6 +29,8 @@ assert overview.json()['environment']=='staging';assert 'no-store' in overview.h
 for op in ('v1-products','v1-devices','v1-requests','v1-customers','v1-notifications','v1-audit','v1-settings','v1-payments','v1-releases','devices'):
     check(op,s.get(base+'/api?op='+op,timeout=30),200)
 check('csrf_rejected',s.post(base+'/api?op=v1-customer-save',json={'company':'Synthetic preview'},headers={'Origin':base},timeout=30),403)
+check('non_ascii_csrf_rejected',s.post(base+'/api?op=v1-customer-save',json={'company':'Synthetic preview'},headers={**h,'X-CSRF-Token':'é'},timeout=30),403)
+check('malformed_product_rejected',s.post(base+'/api?op=v1-request',json={'device_id':str(uuid.uuid4()),'idempotency_key':str(uuid.uuid4()),'company':'Synthetic','days':7,'product':[]},headers=h,timeout=30),400)
 check('invalid_device_token',s.post(base+'/api?op=v1-device-inbox',json={},headers={'Authorization':'Bearer synthetic-invalid'},timeout=30),401)
 check('stripe_unconnected',s.post(base+'/api?op=stripe-webhook',json={},timeout=30),503)
 gateway='https://aw-owner-v1-device-gateway-staging.vercel.app'
