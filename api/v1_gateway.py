@@ -18,7 +18,7 @@ def gateway(c, op, b, token):
         raise Problem(429,'RETRY_LATER')
     if op=='enroll':
         profile,code=text(b,'profile_hash',64),text(b,'device_code',64)
-        if not all(re.fullmatch('[a-f0-9]{64}',v) for v in (profile,code)): raise Problem(400,'INVALID_BINDING')
+        if not re.fullmatch('[a-f0-9]{64}',profile) or not (re.fullmatch('[a-f0-9]{64}',code) or re.fullmatch('[A-F0-9]{5}(?:-[A-F0-9]{5}){4}',code)): raise Problem(400,'INVALID_BINDING')
         i=str(uuid4());t=secrets.token_urlsafe(32)
         ok=q('SELECT aw_v1.enroll(%s,%s,%s,%s,%s) AS ok',(digest(text(b,'code',100)),i,digest(t),profile,code)).fetchone()['ok']
         if not ok: raise Problem(403,'ENROLLMENT_REJECTED')
@@ -32,8 +32,14 @@ def gateway(c, op, b, token):
             try:
                 # Expired current access may still establish a signed historical watermark.
                 p=json.loads(raw)['payload']
-                if type(p['issued_at']) is not int or p['issued_at']>time.time(): raise ValueError()
-                a=verify_artifact(d['product'],raw,d['device_code'],now=p['issued_at'])
+                if d['product']=='copilot':
+                    from api.v1_products import artifact_issued_at
+                    issued=artifact_issued_at(d['product'],raw)
+                else:
+                    issued=p['issued_at']
+                    if type(issued) is not int: raise ValueError()
+                if issued>time.time(): raise ValueError()
+                a=verify_artifact(d['product'],raw,d['device_code'],now=issued)
                 expiry=a['expires']
             except (ValueError,TypeError,KeyError): raise Problem(400,'INVALID_ACTIVE_ARTIFACT')
         elif b.get('active_state')!='none': raise Problem(400,'ACTIVE_STATE_REQUIRED')
