@@ -1,0 +1,121 @@
+{
+  "origin": "https://aw-owner-control-center-v1-staging.vercel.app",
+  "checks": {
+    "page": {
+      "status": 200,
+      "expected": 200
+    },
+    "unauthenticated_owner": {
+      "status": 401,
+      "expected": 401
+    },
+    "invalid_password": {
+      "status": 401,
+      "expected": 401
+    },
+    "wrong_origin": {
+      "status": 403,
+      "expected": 403
+    },
+    "owner_login": {
+      "status": 200,
+      "expected": 200
+    },
+    "authenticated_overview": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-products": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-devices": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-requests": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-customers": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-notifications": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-audit": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-settings": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-payments": {
+      "status": 200,
+      "expected": 200
+    },
+    "v1-releases": {
+      "status": 200,
+      "expected": 200
+    },
+    "devices": {
+      "status": 200,
+      "expected": 200
+    },
+    "csrf_rejected": {
+      "status": 403,
+      "expected": 403
+    },
+    "invalid_device_token": {
+      "status": 401,
+      "expected": 401
+    },
+    "stripe_unconnected": {
+      "status": 503,
+      "expected": 503
+    },
+    "gateway_owner_route_blocked": {
+      "status": 404,
+      "expected": 404
+    },
+    "pair_exact_profile": {
+      "status": 200,
+      "expected": 200
+    },
+    "gateway_enroll": {
+      "status": 200,
+      "expected": 200
+    },
+    "pair_replay_rejected": {
+      "status": 403,
+      "expected": 403
+    },
+    "gateway_preflight": {
+      "status": 200,
+      "expected": 200
+    },
+    "gateway_inbox": {
+      "status": 200,
+      "expected": 200
+    },
+    "revoke_synthetic_registration": {
+      "status": 200,
+      "expected": 200
+    },
+    "gateway_revocation_enforced": {
+      "status": 401,
+      "expected": 401
+    },
+    "logout": {
+      "status": 200,
+      "expected": 200
+    },
+    "session_after_logout": {
+      "status": 401,
+      "expected": 401
+    }
+  }
+}

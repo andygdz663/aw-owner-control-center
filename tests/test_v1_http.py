@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 import pytest
-from api.v1_http import Handler
+from api.index import handler as Handler
 from api.mfa import code_at,decode_secret
 
 pytestmark=pytest.mark.skipif(os.environ.get('AW_RUN_STAGING_DB_TESTS')!='1',reason='Requires explicit isolated staging DB opt-in')
@@ -33,6 +33,7 @@ def test_http_auth_session_csrf_logout_and_errors(monkeypatch):
         assert request('login',{'password':cfg['AW_OWNER_PASSWORD'],'otp':otp})[0]==401
         assert request('session',headers=auth)[0]==200
         assert request('v1-overview',headers=auth)[0]==200
+        assert request('v1-registration-status',{'id':'00000000-0000-0000-0000-000000000000','status':'revoked'},headers=auth)[0]==404
         assert request('v1-customer-save',{'company':'Synthetic HTTP'},headers={'Cookie':auth['Cookie']})[0]==403
         assert request('v1-customer-save',{'company':'Synthetic HTTP'},headers=auth)[0]==200
         assert request('v1-customers',headers=auth)[0]==200

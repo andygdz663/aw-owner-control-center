@@ -18,7 +18,7 @@ Prefix operations below with `v1-`. Lists use GET, writes POST. Paginated lists 
 | overview | Staging indicator and database counts; business metrics unavailable |
 | devices | V1 registrations, profile hashes, current verified license ID/expiry and queued artifact; integrity unknown |
 | pair | `{product:"protected", profile_hash, device_code, label}`; one-use ten-minute code, exact expected profile/hardware binding |
-| device-status | `{id,status:"active"|"suspended"|"revoked"}`; revoked registrations require separate review rather than silent reassignment |
+| registration-status | `{id,status:"active"|"suspended"|"revoked"}`; revoked registrations require separate review rather than silent reassignment |
 | request | `{device_id,product,company,days,idempotency_key,customer_id?}`; Protected 7/30 days only; identical retries return original request |
 | requests | Request/artifact/delivery history; RECEIVED and ACTIVATED remain separate |
 | approve | `{id}`; returns signing request metadata and existing Termux issuer location |

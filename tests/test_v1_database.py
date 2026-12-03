@@ -102,11 +102,11 @@ def test_complete_lifecycle_and_safety(config,monkeypatch):
     assert device('activation',{**ack,'outcome':'ACTIVATED','active_envelope':good,'application_observation':observation},token)['activation_confirmed']
     assert device('activation',{**ack,'outcome':'ACTIVATED','active_envelope':good,'application_observation':observation},token)['ok']
     rejected(lambda:device('activation',{**ack,'outcome':'FAILED'},token),409)
-    call('device-status',{'id':registration,'status':'suspended'})
+    call('registration-status',{'id':registration,'status':'suspended'})
     rejected(lambda:device('inbox',token=token),401)
-    call('device-status',{'id':registration,'status':'active'})
+    call('registration-status',{'id':registration,'status':'active'})
     assert device('inbox',token=token)['deliveries']==[]
-    call('device-status',{'id':registration,'status':'revoked'})
+    call('registration-status',{'id':registration,'status':'revoked'})
     rejected(lambda:device('inbox',token=token),401)
 
 def test_migration_preserves_legacy_records(config):
