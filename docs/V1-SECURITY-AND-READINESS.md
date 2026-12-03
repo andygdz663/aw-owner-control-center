@@ -5,14 +5,14 @@ Updated December 3, 2026 — America/Tijuana. Overall disposition: **NOT READY F
 ## Evidence
 
 - Baseline: 25 existing tests passed before implementation.
-- Final automated run: 75 Python tests plus four frontend utility checks passed, including pinned isolated PostgreSQL, actual HTTP authentication, synthetic crypto, transactional lifecycle, Stripe fixtures, local atomic rollback and device-only route tests. `evidence/v1-tests.xml` is the machine-readable result.
+- Final automated run: 77 Python tests plus four frontend utility checks passed, including pinned isolated PostgreSQL, actual HTTP authentication, synthetic crypto, transactional lifecycle, Stripe fixtures, local atomic rollback and device-only route tests. `evidence/v1-tests.xml` is the machine-readable result.
 - Historical deployed acceptance before the current UI/authentication changes: 31 HTTP checks passed across the protected owner preview and separate device gateway; status-only evidence is in `evidence/v1-preview-smoke.json`.
 - Original table counts on the child remained devices=20, deliveries=9, bindings=4, administrative lifecycle licenses=2. No updates/deletes were issued against these original data tables. These checks establish counts, not a full content-hash comparison.
 - New owner/device/pairing roles passed identity/property checks and were denied deletion of original devices. Runtime rejects mismatched role and environment marker.
 - Signed test fixtures use newly generated in-memory synthetic keys. Original Ed25519 public bytes are unchanged. No original private key or passphrase was accessed.
 - Active frontend contains no sessionStorage/localStorage/bearer credential storage. Cookie flags, MFA replay rejection, wrong Origin, missing CSRF, invalid session and post-logout rejection were verified.
 - Reviewed source scan found no known local staging secrets or private-key PEM material. This is a targeted scan, not a complete historical repository or independent penetration audit.
-- New unified dashboard captured at desktop and 390px mobile widths using explicitly labelled synthetic fixtures. Customer editing, approval metadata download, invalid import feedback, settings, alert acknowledgment and mobile drawer behavior were observed. These screenshots do not certify deployed authentication or a physical Android device.
+- New unified dashboard captured at desktop and 390px mobile widths using explicitly labelled synthetic fixtures. Local fixture checks include approval metadata and invalid import feedback. Additional screenshots and CRUD/export/settings/navigation were verified on authenticated staging. Physical Android installation is not certified.
 
 ## Feature disposition
 
@@ -52,7 +52,7 @@ VERIFIED means the named behavior has the evidence above; it does not mean the e
 | Vehicle Bridge complete licensing | BLOCKED | Existing trust anchor not provisioned |
 | Original CRM 0.1.4 entitlement enforcement | BLOCKED | No verifier contract established; no substituted product format |
 | Customer create/update/search/pagination APIs | VERIFIED | Synthetic database/HTTP acceptance |
-| Customer UI, subscription/payment connection states | IMPLEMENTED BUT UNTESTED | Local synthetic UI verified; actual staging CRUD APIs tested separately; authenticated deployed browser acceptance blocked by changed credentials |
+| Customer UI and subscription/payment connection states | VERIFIED | Authenticated deployed customer create/search/edit/CSV export and unavailable billing screens observed; no subscription administration claim |
 | Stripe webhook signature/test-mode guard and deduplication | VERIFIED | Synthetic raw signed events; Easy finder explicitly rejected |
 | Read-only invoice reconciliation | VERIFIED | Fixture SDK reads plus actual database persistence/deduplication |
 | Separate AW Stripe business account/sandbox connection | BLOCKED | Owner onboarding/connection not completed |
@@ -68,7 +68,7 @@ VERIFIED means the named behavior has the evidence above; it does not mean the e
 | Dark/light/mobile unified workspaces and twelve-module UI | VERIFIED | All twelve modules navigated in a local synthetic browser; this does not establish deployed authenticated acceptance |
 | PWA manifest and cache-free installation worker | IMPLEMENTED BUT UNTESTED | Install affordance observed locally; physical Android installation not verified; no offline admin support or API cache |
 | Mobile approval/countdown/paste import UI | VERIFIED | Local synthetic approval and invalid JSON feedback; countdown boundary tests; original signed acceptance remains separate backend evidence |
-| Authenticated deployed unified browser acceptance | BLOCKED | Staging password/TOTP changed after saved QA configuration; owner current sign-in required; no reset or weakening |
+| Authenticated deployed dashboard acceptance | VERIFIED | Existing valid owner session: twelve modules, four product pages, synthetic customer CRUD/export, same-value settings save and mobile QA device countdown/navigation; fresh original-key activation remains a separate gate |
 | Staging deployments and environment banner | VERIFIED | Owner preview and device gateway target=staging, HTTP acceptance passed |
 | Desktop/mobile sign-in screenshots | VERIFIED | Retained screen only, not new workspace acceptance |
 | Production release / live billing / customer delivery | BLOCKED | Separate approval and remaining acceptance required |
@@ -82,7 +82,7 @@ Subsequent builds explicitly report target=staging; the new project aliases were
 ## Production approval checklist
 
 - [x] Implement the image-based dark/light/mobile workspace and twelve modules as newly approved.
-- [ ] Complete actual authenticated preview acceptance using the current owner credentials.
+- [x] Verify authenticated staging navigation, customer CRUD/export and desktop/mobile views with an existing owner session.
 - [x] Confirm authorized device/profile identity and verify V1 DPAPI, enrollment and signed-current-license preflight.
 - [ ] Certify V1 startup, second-profile DPAPI rejection and actual application acceptance probe.
 - [ ] Demonstrate fresh owner-local issuance with original Termux key and real receipt/activation, without transferring private material.
@@ -102,4 +102,4 @@ Increment 013 was applied only to the pinned child and recorded with a checksum;
 
 ## Checkpoint 013 scope
 
-The earlier design hold was explicitly superseded by owner approval. See `V1-DASHBOARD-OPERATIONS.md`, `checkpoints/013_UNIFIED_DASHBOARD_2026-12-03.md`, `evidence/v1-dashboard-browser.json` and `evidence/v1-product-source-audit.json`. Copilot original public-key/field compatibility is verified with synthetic adapter tests; its complete delivery lifecycle stays BLOCKED. Application installation, release certification, subscription administration and business metrics remain NOT IMPLEMENTED. Customer account status does not independently suspend installed offline entitlements. Exports cover the current page only. No new migration or production promotion occurred in checkpoint 013.
+The earlier design hold was explicitly superseded by owner approval. See `V1-DASHBOARD-OPERATIONS.md`, `checkpoints/013_UNIFIED_DASHBOARD_2026-12-03.md`, `evidence/v1-dashboard-browser.json` and `evidence/v1-product-source-audit.json`. Copilot original public-key/field compatibility and the original issuer range are confirmed; synthetic 1/7/30-day adapter tests pass. Its complete delivery lifecycle stays BLOCKED until receiver/application acceptance. Application installation, release certification, subscription administration and business metrics remain NOT IMPLEMENTED. Customer account status does not independently suspend installed offline entitlements. Exports cover the current page only. No new migration or production promotion occurred in checkpoint 013.

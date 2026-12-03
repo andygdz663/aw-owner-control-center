@@ -14,7 +14,7 @@ Use the staging alias, sign in with the separately stored staging owner password
 
 ## Product integration
 Protected Edition: original Ed25519 verifier and real QA profile enrollment/preflight are connected. Import of an original signed QA artifact and downgrade rejection were verified previously. A newly owner-signed, extending license and actual application activation are still required.
-Copilot V6.5: independent ECDSA P521 verifier exists; issuer duration evidence and real Windows acceptance block license preparation.
+Copilot V6.5: independent ECDSA P521 verifier exists; original issuer supports the V1 1/7/30-day formats; a safe receiver and real Windows acceptance still block license preparation.
 Vehicle Bridge: separate Ed25519 format; original pinned public key is missing.
 CRM Auto-Fill 0.1.4: original entitlement enforcement is not established.
 
@@ -24,3 +24,6 @@ Each product has a separate management page. Disabled installation, update, publ
 Tables use pages of 50. New-request selectors and product receiver summaries currently inspect the first 50 registrations/customers; use the device table search and open a request from a selected device. Customer history currently shows the most recent 50 linked requests. Subscription administration, signed release publishing, remote app installation and real business metrics are not implemented. Payment view remains unconnected until a separate AW Stripe sandbox is configured; Easy finder billing is untouched.
 
 Session expiry returns to sign-in and clears the rendered owner data. Signing artifacts and one-time pairing codes are held in memory only while their dialogs are open. Downloads are explicit local exports; store them appropriately.
+
+## Current real QA signing request
+A 30-day Protected Edition QA request has been prepared and left REQUESTED. Review its exact device/company in Licenses, approve and download the metadata, then sign locally in Termux with the original issuer. Import only the signed output. No license was queued or installed by preparing this request. The current working license remains in place.

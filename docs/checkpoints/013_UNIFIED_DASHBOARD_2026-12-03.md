@@ -14,25 +14,28 @@ The owner explicitly approved implementing the dashboard from the supplied image
 - Original Copilot Windows source was inspected read-only. Its P521 public key matches the pinned DER. V1 company mapping now reads the signed `customer` field. Strict customer validation belongs to V1; the older verifier contract is preserved. Copilot's current import overwrites before validation, so an isolated safe receiver/probe is still required.
 
 ## Acceptance
-- Full Python suite: **75 passed**, including isolated real database, HTTP security, synthetic license lifecycle and rollback.
+- Full Python suite: **77 passed**, including isolated real database, HTTP security, synthetic license lifecycle and rollback.
 - Frontend utilities: **4 passed** (HTML escaping, CSV injection defense, countdown boundaries and downgrade explanation).
 - Strengthened customer isolation test: positive linked records for two distinct IDs, negative cross-customer query and parameterized search; fixture transaction rolled back.
+- Authenticated deployed acceptance: all twelve modules/four product pages, synthetic customer CRUD/export, same-value settings save, real QA request preparation and mobile countdown/navigation passed. Final Copilot 1/7/30 compatibility and disabled preparation were rechecked after the last runtime deployment.
 - Local synthetic browser harness: all twelve modules, desktop dark and light views, customer edit/save, signing approval metadata download, invalid JSON error, settings save, notification acknowledgment, separate blocked Copilot controls, mobile cards/countdown and accessible drawer. No browser console errors observed.
 - 390px viewport: no horizontal overflow. Desktop, business and mobile screenshots are explicitly labelled synthetic fixture evidence.
 - Source scan: no known staging secrets/private keys and no active frontend bearer/browser credential storage.
-- Runtime source: `f6cd7a08c9350a1ab6650e096307c89d88b529f9`; feature branch `feat/aw-owner-control-center-v1`.
-- Requested deployment: `dpl_8bHQBHjp4LyopKBgiNJCshDxAQJS`, explicit target staging. READY was verified; the staging alias points to this deployment. Seven deployed asset hashes match reviewed source; five unauthenticated owner API reads return 401 with no-store. Evidence: `../evidence/v1-dashboard-deployment.json`.
+- Runtime source: `fdb5dab52e43025794165a39606c98df4c45cb6a`; feature branch `feat/aw-owner-control-center-v1`.
+- Requested deployment: `dpl_7m3kbANcTwf8fErzTLC4hCmEMZbp`, explicit target staging. READY was verified; the staging alias points to this deployment. Seven deployed asset hashes match reviewed source; five unauthenticated owner API reads return 401 with no-store. Evidence: `../evidence/v1-dashboard-deployment.json`.
 
-## Authentication blocker
-The deployed preview rejects the saved local QA password/TOTP. Read-only Vercel metadata confirms both authentication variables changed after the saved QA configuration. Current secret values were not read, reset or overwritten. Authentication/CSRF/session protections were not weakened. Authenticated browser acceptance of this new deployment is BLOCKED until the owner signs in using current staging credentials. The prior 31 deployed HTTP checks remain historical evidence, not a fresh authenticated acceptance result.
+## Authenticated preview acceptance
+The saved local QA password/TOTP no longer matches the deployed owner configuration. Current credentials were not read, reset or overwritten, and protections were not weakened. An existing authenticated owner browser session subsequently became available. All twelve deployed modules and four product pages loaded. A clearly synthetic customer was created, searched, edited to closed, persisted and exported; the downloaded CSV was verified. Customer-specific empty history and settings save with unchanged values passed. The mobile real QA device search returned one card, showing active expiration separately from no queued artifact. The 390px mobile document did not overflow and drawer navigation passed.
+
+A real Protected QA 30-day request is now REQUESTED for owner review. It was not approved, signed, queued or installed. Private request metadata is stored locally in an ignored file, not in source or the archive. No actual QA company, license ID or signed envelope was added to public evidence. The original Termux key remains untouched.
 
 ## Product gates and next work
 1. Protected Edition: original signature and actual QA receiver enrollment/preflight/downgrade evidence from checkpoint 012 retained. Fresh extending issuance must occur in owner Termux, then real application receipt/activation acceptance.
-2. Copilot: field/public-key compatibility confirmed; issuer duration contract, safe receiver and Windows application acceptance block delivery.
+2. Copilot: field/public-key compatibility confirmed; original issuer range and compatible 1/7/30-day formats confirmed; safe receiver and Windows application acceptance still block delivery.
 3. Vehicle Bridge: original separate trust anchor is still missing.
 4. CRM 0.1.4: original entitlement enforcement is not established.
 Separate AW Stripe sandbox is unconnected. Live billing, subscriptions/refunds/disputes, certified update distribution, automatic startup, push alerts and production promotion remain blocked or not implemented as detailed in the status report.
 
 No new database migration was required. Existing additive migrations 011–013 and the verified isolated child remain. Existing original data counts passed; no production records or original app packages were changed. Deployment/rollback, API documentation, environment template and owner manual remain in this repository.
 
-Resume by completing owner sign-in on the preview, then accept actual authenticated desktop/mobile CRUD/licensing screens against the staging child. Complete the original-key Protected renewal before enabling the next product's delivery capability. Production promotion, live billing and customer installation still require separate approval.
+Resume with owner review/approval and original-key local signing of the prepared Protected QA request, then complete real receipt and application activation. Complete the original-key Protected renewal before enabling the next product's delivery capability. Production promotion, live billing and customer installation still require separate approval.

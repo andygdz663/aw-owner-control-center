@@ -2,7 +2,7 @@
   "reviewed_at": "2026-12-03",
   "fixture_origin": "http://localhost:8842",
   "fixture_only": true,
-  "staging_authenticated_browser_acceptance": "BLOCKED: deployed password/TOTP changed after saved local QA configuration; current credentials were not read, reset or weakened",
+  "staging_authenticated_browser_acceptance": "VERIFIED with an existing authenticated owner browser session; changed credentials were not read or reset",
   "checks": {
     "twelve_module_navigation": true,
     "dark_overview": true,
@@ -23,11 +23,37 @@
   "screenshots": [
     "v1-dashboard-desktop-fixture.jpg",
     "v1-dashboard-business-fixture.jpg",
-    "v1-dashboard-mobile-fixture.jpg"
+    "v1-dashboard-mobile-fixture.jpg",
+    "v1-dashboard-desktop-staging.jpg",
+    "v1-dashboard-business-staging.jpg",
+    "v1-dashboard-mobile-staging.jpg"
   ],
   "limitations": [
-    "Synthetic UI server does not establish deployed authentication, database persistence or license acceptance",
-    "Backend persistence and crypto use separate isolated-database tests",
-    "Physical Android install and push notifications not verified"
-  ]
+    "Fresh password/TOTP login was not repeated after credential rotation; existing valid owner session and unauthorized rejection were exercised",
+    "Real original-key extending renewal, receipt and application activation still require owner-local signing and QA acceptance",
+    "Physical Android installation and push notifications are unverified"
+  ],
+  "deployed": {
+    "origin": "https://aw-owner-control-center-v1-staging.vercel.app",
+    "all_twelve_modules_loaded": true,
+    "four_product_pages_loaded": true,
+    "unsupported_install_actions_disabled": true,
+    "synthetic_customer_create_search_edit_closed_and_persisted": true,
+    "synthetic_customer_csv_download_verified": true,
+    "customer_history_empty_and_isolated": true,
+    "settings_save_same_values_verified": true,
+    "license_preparation_form_7_30_days_only": true,
+    "real_qa_30_day_request_prepared": true,
+    "real_qa_request_state": "REQUESTED",
+    "real_qa_request_approved_or_queued_or_installed": false,
+    "mobile_filtered_real_qa_device_card": true,
+    "mobile_active_expiry_and_queued_none_separate": true,
+    "mobile_viewport_width": 390,
+    "mobile_document_width": 375,
+    "mobile_drawer_navigation": true,
+    "observed_console_errors": 0,
+    "final_copilot_1_7_30_days_displayed": true,
+    "final_copilot_request_preparation_disabled": true,
+    "runtime_commit": "fdb5dab52e43025794165a39606c98df4c45cb6a"
+  }
 }

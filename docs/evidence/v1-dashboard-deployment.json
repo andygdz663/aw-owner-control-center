@@ -1,6 +1,6 @@
 {
-  "runtime_commit": "f6cd7a08c9350a1ab6650e096307c89d88b529f9",
-  "deployment_id": "dpl_8bHQBHjp4LyopKBgiNJCshDxAQJS",
+  "runtime_commit": "fdb5dab52e43025794165a39606c98df4c45cb6a",
+  "deployment_id": "dpl_7m3kbANcTwf8fErzTLC4hCmEMZbp",
   "target": "staging",
   "origin": "https://aw-owner-control-center-v1-staging.vercel.app",
   "checks": {
@@ -10,7 +10,7 @@
     },
     "owner.js": {
       "http": 200,
-      "source_sha256": "793b90fb0e7aec39b62380b75b07fe40284d95db745711b1e0f2153d633068bb"
+      "source_sha256": "61df200feb68950c4b7cee5298ed186e3f35c0a33ddb0c9d0417b519d3b685d7"
     },
     "owner-utils.js": {
       "http": 200,
@@ -53,5 +53,5 @@
       "cache": "no-store"
     }
   },
-  "authenticated_browser_acceptance": "BLOCKED pending owner current sign-in"
+  "authenticated_browser_acceptance": "VERIFIED existing owner browser session; original-key activation still pending"
 }

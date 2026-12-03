@@ -16,6 +16,6 @@ for op in ('session','v1-overview','v1-devices','v1-customers','v1-requests'):
  r=session.get(base+'/api?op='+op,timeout=30);assert r.status_code==401
  assert 'no-store' in r.headers.get('Cache-Control','')
  results[op]={'http':401,'cache':'no-store'}
-record={'runtime_commit':'f6cd7a08c9350a1ab6650e096307c89d88b529f9','deployment_id':'dpl_8bHQBHjp4LyopKBgiNJCshDxAQJS','target':'staging','origin':base,'checks':results,'authenticated_browser_acceptance':'BLOCKED pending owner current sign-in'}
+record={'runtime_commit':'fdb5dab52e43025794165a39606c98df4c45cb6a','deployment_id':'dpl_7m3kbANcTwf8fErzTLC4hCmEMZbp','target':'staging','origin':base,'checks':results,'authenticated_browser_acceptance':'VERIFIED existing owner browser session; original-key activation still pending'}
 (root/'docs/evidence/v1-dashboard-deployment.json').write_text(json.dumps(record,indent=2)+'\n')
 print('PASS: seven deployed asset hashes match reviewed source; five protected API reads reject unauthenticated access')

@@ -9,7 +9,7 @@ Isolated staging implementation for owner-managed applications, registrations an
 
 Owner preview: https://aw-owner-control-center-v1-staging.vercel.app
 
-The unified dark, light and mobile dashboard is implemented from the approved image. Authenticated browser acceptance of the new preview is pending owner sign-in because staging credentials changed after the saved local QA configuration. The approved QA profile has verified DPAPI enrollment, signed-current-license preflight and original-signature/nonextension acceptance. Fresh owner-local signing and actual new-license activation remain pending. Live billing and customer distribution are disabled.
+The unified dark, light and mobile dashboard is implemented from the approved image. Authenticated staging navigation, synthetic customer CRUD/export and desktop/mobile layouts are verified. A real 30-day QA request is prepared for owner approval and local Termux signing. The approved QA profile has verified DPAPI enrollment, signed-current-license preflight and original-signature/nonextension acceptance. Fresh owner-local signing and actual new-license activation remain pending. Live billing and customer distribution are disabled.
 
 ## Development
 

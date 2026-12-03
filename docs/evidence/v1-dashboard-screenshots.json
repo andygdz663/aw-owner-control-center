@@ -1,0 +1,21 @@
+{
+  "runtime_commit": "fdb5dab52e43025794165a39606c98df4c45cb6a",
+  "captures": "actual authenticated staging; business screen contains only the synthetic acceptance customer",
+  "screenshots": [
+    {
+      "file": "v1-dashboard-desktop-staging.jpg",
+      "sha256": "10b924b94e40cf2262211e589f84cbd89c3c3d034120e88e2900996fb2ca7f8f",
+      "bytes": 71078
+    },
+    {
+      "file": "v1-dashboard-business-staging.jpg",
+      "sha256": "11aa5c9dc1ade63bcee2a3a6aafc909a08476b738e1ac42a7d9335ef6d4216f3",
+      "bytes": 54492
+    },
+    {
+      "file": "v1-dashboard-mobile-staging.jpg",
+      "sha256": "dc0ad4870f340b3bc087c274e96f08bf81b48389ca9484e7a8e29410dd4238a3",
+      "bytes": 31913
+    }
+  ]
+}
