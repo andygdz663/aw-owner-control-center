@@ -46,6 +46,5 @@ try {
         if(p.GetProperty("product").GetString()!="AW-COPILOT-ASSIST-V6.5" || p.GetProperty("device").GetString()!=device || !(days==1||days==7||days==30) || issued>DateTimeOffset.UtcNow) throw new Exception("LICENSE_BINDING_OR_DURATION_REJECTED");
         current=DateTimeOffset.UtcNow<expires;
     }
-    // The envelope is only consumed by the local PowerShell receiver, never printed by it.
-    Console.WriteLine(JsonSerializer.Serialize(new {label, profile_hash=profile, device_code=device, app_version="V6.5", active_envelope=envelope, current}));
+    Environment.ExitCode=await Receiver.Run(args,label,profile,device,envelope,current);
 } catch(Exception) { Console.Error.WriteLine("V65_PROBE_REJECTED"); Environment.ExitCode=1; }
