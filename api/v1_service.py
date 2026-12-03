@@ -68,7 +68,7 @@ def owner(c, op, post, b, params):
         q("INSERT INTO aw_v1.pairs(hash,expires_at,label,profile_hash,device_code,product) VALUES(%s,now()+interval '10 minutes',%s,%s,%s,'protected')",(hashlib.sha256(token.encode()).hexdigest(),text(b,'label',100),profile,code))
         audit(c,'PAIR_PREPARED',profile)
         return {'pairing_code':token,'expires_in':600}
-    if op == 'device-status':
+    if op == 'registration-status':
         target = b.get('status')
         if target not in ('active','suspended','revoked'): raise Problem(400,'INVALID_STATUS')
         device = q('SELECT status FROM aw_v1.devices WHERE id=%s FOR UPDATE',(uid(b.get('id')),)).fetchone()
