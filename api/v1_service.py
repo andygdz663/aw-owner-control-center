@@ -6,7 +6,7 @@ import time
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-from api.v1_products import PRODUCTS, verify_artifact, renewal_allowed
+from api.v1_products import PRODUCTS, verify_artifact, renewal_allowed, artifact_issued_at
 from api.v1_expiration import expire_pending
 
 class Problem(Exception):
@@ -55,7 +55,7 @@ def owner(c, op, post, b, params):
         for d in rows:
             raw=d.pop('active_envelope');d['active_license_id']=None
             if raw:
-                try:d['active_license_id']=verify_artifact(d['product'],raw,d['device_code'],now=json.loads(raw)['payload']['issued_at'])['id']
+                try:d['active_license_id']=verify_artifact(d['product'],raw,d['device_code'],now=artifact_issued_at(d['product'],raw))['id']
                 except (ValueError,KeyError,TypeError):pass
             d['connection_status']='unknown' if not d['last_seen'] else 'online' if (datetime.now(timezone.utc)-d['last_seen']).total_seconds()<heartbeat and d['status']=='active' else 'offline'
             d['queued']=q("SELECT a.license_id,a.expires,r.state FROM aw_v1.requests r JOIN aw_v1.artifacts a ON a.request_id=r.id WHERE r.device_id=%s AND r.state IN ('QUEUED','RECEIVED') ORDER BY a.expires DESC LIMIT 1",(d['id'],)).fetchone()
