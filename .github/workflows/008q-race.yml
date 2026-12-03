@@ -19,7 +19,7 @@ jobs:
       AW_008Q_VERCEL_BYPASS: ${{ secrets.AW_008Q_VERCEL_BYPASS }}
       AW_008Q_OWNER_PASSWORD: ${{ secrets.AW_008Q_OWNER_PASSWORD }}
       AW_008Q_OWNER_TOTP_SECRET: ${{ secrets.AW_008Q_OWNER_TOTP_SECRET }}
-      AW_008Q_TARGET_HOST: "aw-owner-008q-disposable-certification-o0kz8izpd.vercel.app"
+      AW_008Q_TARGET_HOST: "aw-owner-008q-disposable-certification-l4709xr19.vercel.app"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,4 +32,7 @@ jobs:
           test -n "$AW_008Q_OWNER_PASSWORD"
           test -n "$AW_008Q_OWNER_TOTP_SECRET"
       - name: Test logout against overlapping and subsequent privileged requests
-        run: python3 tools/certify_008q_race.py
+        run: |
+          AW_008Q_RACE_WORKERS=8 python3 tools/certify_008q_race.py
+          sleep 35
+          AW_008Q_RACE_WORKERS=24 python3 tools/certify_008q_race.py
