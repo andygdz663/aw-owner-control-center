@@ -1,0 +1,27 @@
+{
+  "reviewed_at": "2026-12-03",
+  "copilot": {
+    "original_source": "src/AWCopilotAssistV65/MainWindow.xaml.cs",
+    "product": "AW-COPILOT-ASSIST-V6.5",
+    "format": "base64 payload + IEEE P1363 ECDSA SHA-512 signature",
+    "signed_company_field": "customer",
+    "device_field": "device",
+    "existing_import_behavior": "copies candidate before validation; no built-in rollback",
+    "remote_activation_probe": "not implemented",
+    "status": "BLOCKED",
+    "next_step": "Confirm original issuer durations and add an isolated receiver adapter plus actual application acceptance without changing original package",
+    "original_public_key_matches_pinned": true
+  },
+  "protected": {
+    "status": "VERIFIED",
+    "boundary": "original verifier, exact-profile QA enrollment, preflight and equal-expiry rejection; fresh activation pending"
+  },
+  "vehicle": {
+    "status": "BLOCKED",
+    "reason": "original separate public trust anchor missing"
+  },
+  "crm": {
+    "status": "BLOCKED",
+    "reason": "original 0.1.4 entitlement enforcement not established"
+  }
+}

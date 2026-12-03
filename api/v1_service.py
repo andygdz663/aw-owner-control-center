@@ -49,13 +49,15 @@ def owner(c, op, post, b, params):
     offset, search = page(params)
     if op == 'products': return {'products':PRODUCTS}
     if op == 'devices':
-        rows=q('SELECT id,label,profile_hash,device_code,product,status,last_seen,preflight_at,active_envelope,active_expiry,platform,app_version FROM aw_v1.devices WHERE label ILIKE %s ORDER BY id LIMIT 50 OFFSET %s',('%'+search+'%',offset)).fetchall()
+        match='%'+search+'%'
+        rows=q('SELECT id,label,profile_hash,device_code,product,status,last_seen,preflight_at,active_envelope,active_expiry,platform,app_version FROM aw_v1.devices WHERE label ILIKE %s OR id::text ILIKE %s OR device_code ILIKE %s OR profile_hash ILIKE %s OR product ILIKE %s ORDER BY id LIMIT 50 OFFSET %s',(match,match,match,match,match,offset)).fetchall()
+        heartbeat=q('SELECT heartbeat_seconds FROM aw_v1.settings WHERE id=1').fetchone()['heartbeat_seconds']
         for d in rows:
             raw=d.pop('active_envelope');d['active_license_id']=None
             if raw:
                 try:d['active_license_id']=verify_artifact(d['product'],raw,d['device_code'],now=json.loads(raw)['payload']['issued_at'])['id']
                 except (ValueError,KeyError,TypeError):pass
-            d['connection_status']='unknown' if not d['last_seen'] else 'online' if (datetime.now(timezone.utc)-d['last_seen']).total_seconds()<90 and d['status']=='active' else 'offline'
+            d['connection_status']='unknown' if not d['last_seen'] else 'online' if (datetime.now(timezone.utc)-d['last_seen']).total_seconds()<heartbeat and d['status']=='active' else 'offline'
             d['queued']=q("SELECT a.license_id,a.expires,r.state FROM aw_v1.requests r JOIN aw_v1.artifacts a ON a.request_id=r.id WHERE r.device_id=%s AND r.state IN ('QUEUED','RECEIVED') ORDER BY a.expires DESC LIMIT 1",(d['id'],)).fetchone()
             d['integrity_status']='unknown'
         return {'devices':rows,'offset':offset,'limit':50}
@@ -79,7 +81,10 @@ def owner(c, op, post, b, params):
         audit(c,'DEVICE_'+target.upper(),b['id'])
         return {'ok':True,'offline_enforcement':False}
     if op == 'requests':
-        return {'requests':q("SELECT r.*,a.license_id,a.expires,l.id AS delivery_id,l.received_at,l.activated_at,l.result,CASE WHEN a.expires<=extract(epoch from now()) AND r.state IN ('SIGNED','VERIFIED','QUEUED','RECEIVED','ACTIVATED') THEN 'EXPIRED' ELSE r.state END AS effective_state FROM aw_v1.requests r LEFT JOIN aw_v1.artifacts a ON a.request_id=r.id LEFT JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE r.company ILIKE %s ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET %s",('%'+search+'%',offset)).fetchall(),'offset':offset,'limit':50}
+        match='%'+search+'%'
+        customer=params.get('customer_id',[''])[0]
+        if customer:customer=uid(customer)
+        return {'requests':q("SELECT r.*,d.label AS device_label,a.license_id,a.expires,l.id AS delivery_id,l.received_at,l.activated_at,l.result,CASE WHEN a.expires<=extract(epoch from now()) AND r.state IN ('SIGNED','VERIFIED','QUEUED','RECEIVED','ACTIVATED') THEN 'EXPIRED' ELSE r.state END AS effective_state FROM aw_v1.requests r JOIN aw_v1.devices d ON d.id=r.device_id LEFT JOIN aw_v1.artifacts a ON a.request_id=r.id LEFT JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE (r.company ILIKE %s OR r.id::text ILIKE %s OR r.device_id::text ILIKE %s OR a.license_id ILIKE %s OR r.product ILIKE %s) AND (%s='' OR r.customer_id::text=%s) ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET %s",(match,match,match,match,match,customer,customer,offset)).fetchall(),'offset':offset,'limit':50}
     if op == 'request':
         key, device = uid(b.get('idempotency_key')), uid(b.get('device_id'))
         company, product, days = text(b,'company',200), b.get('product'), b.get('days')

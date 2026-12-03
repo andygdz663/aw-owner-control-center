@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {escapeHTML,csv,remaining,humanError} from '../public/owner-utils.js';
+test('untrusted customer strings cannot create markup',()=>{assert.equal(escapeHTML('<img src=x onerror="bad"> &'), '&lt;img src=x onerror=&quot;bad&quot;&gt; &amp;');});
+test('customer CSV protects formula cells, quotes and line breaks',()=>{assert.equal(csv(['Company'],[[' =HYPERLINK("bad")'],['a,b\nc']]),'"Company"\r\n"\' =HYPERLINK(""bad"")"\r\n"a,b\nc"');});
+test('license countdown handles expired, subminute and day boundaries',()=>{assert.equal(remaining(1,1000),'Expired');assert.equal(remaining(2,1000),'1m remaining');assert.equal(remaining(90001,1000),'1d 1h remaining');});
+test('downgrade error explains preserved active license',()=>{assert.match(humanError('DOWNGRADE_REJECTED'),/active license is preserved/);});
