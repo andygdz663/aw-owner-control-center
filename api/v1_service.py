@@ -37,7 +37,7 @@ def page(params):
     try:
         offset = int(params.get('offset', ['0'])[0])
         if not 0 <= offset <= 100000: raise ValueError()
-        return offset, params.get('search', [''])[0][:200]
+        return offset, params.get('search', [''])[0][:200].strip()
     except (ValueError, TypeError):
         raise Problem(400,'INVALID_PAGINATION')
 
@@ -50,7 +50,7 @@ def owner(c, op, post, b, params):
     if op == 'products': return {'products':PRODUCTS}
     if op == 'devices':
         match='%'+search+'%'
-        rows=q("SELECT id,label,profile_hash,device_code,product,status,last_seen,preflight_at,active_envelope,active_expiry,platform,app_version FROM aw_v1.devices WHERE label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') AND (label ILIKE %s OR id::text ILIKE %s OR device_code ILIKE %s OR profile_hash ILIKE %s OR product ILIKE %s) ORDER BY id LIMIT 50 OFFSET %s",(match,match,match,match,match,offset)).fetchall()
+        rows=q("SELECT id,label,profile_hash,device_code,product,status,last_seen,preflight_at,active_envelope,active_expiry,platform,app_version FROM aw_v1.devices WHERE (label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') OR (label='Authorized AW-License-QA V1 acceptance' AND id::text=%s)) AND (label ILIKE %s OR id::text ILIKE %s OR device_code ILIKE %s OR profile_hash ILIKE %s OR product ILIKE %s) ORDER BY id LIMIT 50 OFFSET %s",(search,match,match,match,match,match,offset)).fetchall()
         heartbeat=q('SELECT heartbeat_seconds FROM aw_v1.settings WHERE id=1').fetchone()['heartbeat_seconds']
         for d in rows:
             raw=d.pop('active_envelope');d['active_license_id']=None
@@ -86,7 +86,7 @@ def owner(c, op, post, b, params):
         match='%'+search+'%'
         customer=params.get('customer_id',[''])[0]
         if customer:customer=uid(customer)
-        return {'requests':q("SELECT r.*,d.label AS device_label,a.license_id,a.expires,l.id AS delivery_id,l.received_at,l.activated_at,l.result,CASE WHEN a.expires<=extract(epoch from now()) AND r.state IN ('SIGNED','VERIFIED','QUEUED','RECEIVED','ACTIVATED') THEN 'EXPIRED' ELSE r.state END AS effective_state FROM aw_v1.requests r JOIN aw_v1.devices d ON d.id=r.device_id LEFT JOIN aw_v1.artifacts a ON a.request_id=r.id LEFT JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE d.label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') AND (r.company ILIKE %s OR r.id::text ILIKE %s OR r.device_id::text ILIKE %s OR a.license_id ILIKE %s OR r.product ILIKE %s) AND (%s='' OR r.customer_id::text=%s) ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET %s",(match,match,match,match,match,customer,customer,offset)).fetchall(),'offset':offset,'limit':50}
+        return {'requests':q("SELECT r.*,d.label AS device_label,a.license_id,a.expires,l.id AS delivery_id,l.received_at,l.activated_at,l.result,CASE WHEN a.expires<=extract(epoch from now()) AND r.state IN ('SIGNED','VERIFIED','QUEUED','RECEIVED','ACTIVATED') THEN 'EXPIRED' ELSE r.state END AS effective_state FROM aw_v1.requests r JOIN aw_v1.devices d ON d.id=r.device_id LEFT JOIN aw_v1.artifacts a ON a.request_id=r.id LEFT JOIN aw_v1.deliveries l ON l.request_id=r.id WHERE (d.label NOT IN ('Synthetic V1 QA','Synthetic deployed gateway QA','Synthetic expiration','Synthetic lifecycle','Authorized AW-License-QA V1 acceptance') OR (d.label='Authorized AW-License-QA V1 acceptance' AND (r.id::text=%s OR r.device_id::text=%s))) AND (r.company ILIKE %s OR r.id::text ILIKE %s OR r.device_id::text ILIKE %s OR a.license_id ILIKE %s OR r.product ILIKE %s) AND (%s='' OR r.customer_id::text=%s) ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET %s",(search,search,match,match,match,match,match,customer,customer,offset)).fetchall(),'offset':offset,'limit':50}
     if op == 'request':
         key, device = uid(b.get('idempotency_key')), uid(b.get('device_id'))
         company, product, days = text(b,'company',200), b.get('product'), b.get('days')
